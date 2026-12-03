@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nvidia Says NO SWITCH NEEDED… I Tested It — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Alex Ziskind</div>
+    <h1>Nvidia Says NO SWITCH NEEDED… I Tested It</h1>
+    <div class="meta">
+      <span>Alex Ziskind · 2026-12-02 · 159,052 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=_2dOE4RiuWg" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/_2dOE4RiuWg/mqdefault.jpg" alt="">
+  <div class="tldr">Four DGX Sparks cabled in a ring, no switch</div>
+  <p class="why">The machine is the NVIDIA DGX Spark (four of them, 512 GB total), which costs far more than a Mac mini, and the video&#x27;s only real lesson is to update all your firmware.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Alex rebuilds his 4x NVIDIA DGX Spark cluster as a ring (each box cabled to two neighbours) to see if it can replace a ~$1,200 switch.</p>
+<p class="detail-line"><strong>The machine he runs AI on:</strong></p>
+<ul class="detail-list">
+<li><strong>NVIDIA DGX Spark</strong> x4 — 128 GB of memory each, 512 GB combined, each with two network ports</li>
+<li><strong>Dell Pro Max GB10</strong> — essentially the same hardware as a Spark in a Dell chassis; he says it&#x27;s an aesthetic and brand choice</li>
+<li><strong>Planned enclosure:</strong> Cooler Master Master Frame 400, an all-metal case that matches the DGX look and would hold all four</li>
+</ul>
+<p class="detail-line"><strong>Cost vs Mac mini (not stated in the video, my rough numbers, verify before buying):</strong></p>
+<ul class="detail-list">
+<li><strong>Spark:</strong> roughly $4K list per box at launch, so ~$16K+ for four, before the switch or cables</li>
+<li><strong>Switch he&#x27;s trying to skip:</strong> ~$1,200, the only price he gives</li>
+<li><strong>Mac mini:</strong> ~$600 for a base M4, roughly $2K+ for a high-memory M4 Pro</li>
+<li><strong>Takeaway:</strong> one Spark costs about as much as a loaded Mac mini or more, and the 4-box cluster costs several times that</li>
+<li><strong>Ceiling:</strong> a Mac mini tops out at far less memory than 512 GB, so this setup is for models a Mini can&#x27;t hold</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Ring layout:</strong> Spark 1→2→3→4→1, so traffic between non-neighbours hops through another box</li>
+<li><strong>What he feared:</strong> the extra hop would hurt the all-reduce step (every token, all four boxes swap results) and bandwidth (long-prompt speed)</li>
+<li><strong>First ring result:</strong> ~3 GB/s, awful next to the 20–24 GB/s that two Sparks on one cable reach</li>
+<li><strong>The fix:</strong> a full update on all four boxes, covering network card firmware, Linux kernel, BIOS and embedded controller</li>
+<li><strong>After the update:</strong> almost 24 GB/s, about 8x faster with the same cables and settings</li>
+<li><strong>Caveat:</strong> he changed everything at once, so he can&#x27;t say which update did it</li>
+<li><strong>Also:</strong> he first ran the wrong bandwidth test, which muddied his early numbers</li>
+<li><strong>Truncated transcript:</strong> it cuts off before the actual ring vs switch model benchmarks, so there&#x27;s no verdict on performance yet</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="http://hostinger.com/alexz" target="_blank" rel="noopener" class="detail-link">Hostinger KVM 2 VPS</a> — sponsor; he hosts Grafana there to chart ring vs switch runs (code ALEXZ, 10% off)</li>
+<li>Grafana — dashboard for comparing benchmark runs; he had his agent build it from the results</li>
+<li><a href="https://amzn.to/4cvsfk3" target="_blank" rel="noopener" class="detail-link">Cluster rack (tall version)</a> — affiliate link from his gear list</li>
+<li>Cooler Master Master Frame 400 — the case he wants to house all four Sparks in</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you only want the machine and the price, you now have both. It&#x27;s 4x DGX Spark at a premium over a Mac mini, and you can skip the other 95% of the video.</p></section>
+</div>
+</body>
+</html>
