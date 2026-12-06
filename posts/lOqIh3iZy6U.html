@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker made a VM?? (Docker Sandboxes) — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; NetworkChuck</div>
+    <h1>Docker made a VM?? (Docker Sandboxes)</h1>
+    <div class="meta">
+      <span>NetworkChuck · 2026-12-05 · 179,274 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=lOqIh3iZy6U" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/lOqIh3iZy6U/mqdefault.jpg" alt="">
+  <div class="tldr">Docker&#x27;s free microVM sandboxes for AI coding agents</div>
+  <p class="why">Chuck stops running Claude Code loose on his own machine and gives it a disposable VM with one command, which is a cheap upgrade to any AI-heavy home lab.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Docker Sandboxes (`sbx`) is a free tool that gives each AI agent its own microVM. It is a real VM, not a container, and it doesn&#x27;t need Docker Desktop or Docker Engine.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Why a VM:</strong> Agents like Claude Code, Codex and Cursor need a whole machine, not just a code runner. They get their own place and stay off yours. Docker&#x27;s new tagline: &quot;Trust Docker for the agents you don&#x27;t.&quot;</li>
+<li><strong>Requirements:</strong></li>
+<li>Mac needs Apple silicon.</li>
+<li>Ubuntu needs KVM.</li>
+<li>Windows needs the hypervisor platform turned on.</li>
+<li>Install is one step on all three.</li>
+<li><strong>Launch:</strong> `cd` into a project directory, then run `sbx run --name &lt;name&gt; claude .`</li>
+<li>`claude` is the agent type. Codex, Cursor and Hermes are also supported.</li>
+<li>The trailing `.` is the only directory shared between the sandbox and your host. That is the main security boundary.</li>
+<li><strong>Identity:</strong> First run asks you to log in to a Docker account. Docker wants every sandbox tied to an identity.</li>
+<li><strong>Network policy:</strong> You pick a default on first run, and it can be changed per sandbox or globally later.</li>
+<li><strong>Open:</strong> all traffic allowed.</li>
+<li><strong>Balanced:</strong> default deny plus an allow list of sites. Chuck picks this, and it fits most people.</li>
+<li><strong>Locked:</strong> nothing gets out.</li>
+<li><strong>Agent auth:</strong> Log in inside the sandbox with `/login` using your Claude subscription, or use an API key. Chuck says the sandbox handles the token in an interesting way and promises to cover it later. The transcript cuts off before that part.</li>
+<li><strong>Permissions:</strong> Claude Code starts with bypass permissions on, which is `--dangerously-skip-permissions`. There are no &quot;is this okay, Chuck?&quot; prompts. Docker&#x27;s reasoning is that the sandbox is the boundary, not the Claude setting.</li>
+<li><strong>Lifecycle:</strong> Exiting Claude Code with Ctrl+C twice also drops you out of the sandbox. The transcript ends there, so the rest (persistence, other agents, deeper internals) is not covered here.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://utm.io/uuMl8" target="_blank" rel="noopener" class="detail-link">Docker Sandboxes (sponsor link)</a> — free sandbox install for Mac, Windows and Ubuntu</li>
+<li>`sbx run` — CLI command that creates and launches a sandbox with an agent</li>
+<li>Claude Code — the first agent Chuck runs inside the sandbox</li>
+<li>Codex, Cursor and Hermes — other supported sandbox types, mentioned but not shown in the available transcript</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> This is Chuck&#x27;s answer to running agents unattended without risking his own machine. It&#x27;s sponsored and it isn&#x27;t a lab tour, but it is the safe way to let Claude Code run with permissions off. For a lab you envy, that means agents get their own VMs, with a network allow list and one shared folder.</p></section>
+</div>
+</body>
+</html>
