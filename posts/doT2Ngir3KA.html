@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why AI Agents Break in Production (And How to Make Them Unbreakable) — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Cole Medin</div>
+    <h1>Why AI Agents Break in Production (And How to Make Them Unbreakable)</h1>
+    <div class="meta">
+      <span>Cole Medin · 2026-12-15 · 3,364 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=doT2Ngir3KA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/doT2Ngir3KA/mqdefault.jpg" alt="">
+  <div class="tldr">Inngest&#x27;s founder on durable execution for AI agents</div>
+  <p class="why">This is an interview, not a build video, so it&#x27;s useful if you want to harden mx-workflow&#x27;s long-running agent flows and treat evals as unit tests, and skippable if you want new skill tricks from Cole.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Cole interviews Tony Holdstock-Brown, founder of Inngest, about durable execution and why orchestration is the core problem in production agents. Cole is the interviewer here, so there&#x27;s no Cole-built workflow to copy. The transcript I had covers only the intro, so everything below comes from that plus the description.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Orchestration is the problem.</strong> Tony says agent &quot;harnesses&quot; are orchestration: managing state, context, tool calls, agent-to-agent communication and long-running always-on agents.</li>
+<li><strong>Where agents break.</strong> Rate limits, flaky calls, failed tool calls and responses cut off halfway through.</li>
+<li><strong>Steps need to run close to exactly once.</strong> Tony&#x27;s healthcare example is validate a treatment form, send it to a pharmacy, then do the insurance steps. Each step depends on the last, so a crash or retry can&#x27;t redo or skip one.</li>
+<li><strong>Plain queues don&#x27;t fit.</strong> A queue models each job as a single step, so you end up carrying implicit state across several jobs. Tony says that gets hard to manage for coding harnesses, where state and context have to survive between tool calls.</li>
+<li><strong>Inngest&#x27;s model.</strong> It pairs queues with events. Events trigger functions, and functions run steps, wait for other events, and compose into complex workflows in about five lines of code.</li>
+<li><strong>Pre-AI engineering still applies.</strong> Tony&#x27;s point is that classic engineering principles carry over to agents unchanged.</li>
+<li><strong>Evals are unit tests.</strong> The description gives Tony&#x27;s line that &quot;evals are just unit tests for your agents&quot;. The excerpt I had doesn&#x27;t get to the detail.</li>
+<li><strong>Not covered.</strong> The excerpt has no skills, no repo walkthrough and no specific code.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.inngest.com" target="_blank" rel="noopener" class="detail-link">Inngest</a> — durable execution and workflow engine (events, queues, step functions) that Tony founded.</li>
+<li><a href="https://github.com/coleam00/Archon" target="_blank" rel="noopener" class="detail-link">Archon</a> — Cole&#x27;s open-source agent orchestration and harness tool. It&#x27;s from the channel description and isn&#x27;t confirmed as discussed in this episode.</li>
+<li><a href="https://github.com/joshtune/mx-workflow" target="_blank" rel="noopener" class="detail-link">mx-workflow</a> — your project. Nothing in this video is about it directly.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong></p>
+<ul class="detail-list">
+<li><strong>Durable steps.</strong> If mx-workflow flows like /mx:build or /mx:loop run long multi-step chains, write each step so it can resume or retry on its own. Persist state between steps in files or a ticket, and don&#x27;t rely on context carried in one session.</li>
+<li><strong>Evals as unit tests.</strong> Treat your skills and agents as things to test. /mx:ratchet and /mx:qa already point that way, and a small eval set per skill would extend it.</li>
+<li><strong>Failure modes.</strong> Rate limits, failed tool calls and truncated responses are the ones to design for.</li>
+<li><strong>Caveat.</strong> This is a conceptual interview, so expect ideas to borrow rather than a technique to copy.</li>
+</ul></section>
+</div>
+</body>
+</html>
