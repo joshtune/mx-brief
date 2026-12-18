@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropic&#x27;s New Rules for Building 24/7 AI Agents — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Nate Herk | AI Automation</div>
+    <h1>Anthropic&#x27;s New Rules for Building 24/7 AI Agents</h1>
+    <div class="meta">
+      <span>Nate Herk | AI Automation · 2026-12-17 · 40,729 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=0GFJIq8QNbY" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/0GFJIq8QNbY/mqdefault.jpg" alt="">
+  <div class="tldr">Anthropic&#x27;s playbook for always-on agents, and Nate&#x27;s working setup</div>
+  <p class="why">Nate turns Anthropic&#x27;s always-on agent playbook into a concrete setup (event inbox, single worker, heartbeat timers, VPS hosting) that you can copy for any scheduled or event-driven Claude agent.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Nate explains the five parts of Anthropic&#x27;s playbook for agents that run 24/7, then shows how his Telegram-controlled Claude Code agent and his daily content system follow it.</p>
+<p class="detail-line"><strong>The core idea: an always-on agent isn&#x27;t actually always running:</strong></p>
+<ul class="detail-list">
+<li>It&#x27;s not one Claude chat left open forever. It&#x27;s a loop of <strong>short runs with long sleeps in between</strong>.</li>
+<li>Each run follows the same steps: <strong>wake up, do the job, save state, go back to sleep</strong>.</li>
+<li>Saving state is the key part: every wake-up continues from where the last run stopped instead of starting from zero.</li>
+<li>Why this works now, per Anthropic: models have better judgment about when to check in with you, and long runs got cheaper. Nate quotes <strong>Opus 5.5 at 78% less cost per solved task than Opus 5</strong> on a long coding benchmark.</li>
+</ul>
+<p class="detail-line"><strong>Piece 1: The event inbox (what wakes the agent):</strong></p>
+<ul class="detail-list">
+<li>Triggers include a form submission from a new lead, a payment, a Slack alert, or a message from you.</li>
+<li><strong>Anti-pattern:</strong> each tool calls the agent directly. Two events arriving together start two runs that fight over the same work, and a crash mid-run loses the event.</li>
+<li><strong>Fix:</strong> every source writes its events to <strong>one list</strong>, usually just a database table.</li>
+<li><strong>One inbox per user, one worker per inbox</strong>, so two runs can never overlap.</li>
+<li>The worker <strong>batches</strong> whatever is waiting. Send three texts in a row and it reads all three in one run.</li>
+<li>Events survive crashes: if the worker dies mid-run, a new worker picks up the same event and retries.</li>
+</ul>
+<p class="detail-line"><strong>Piece 2: Timers, also called heartbeats (what makes it proactive):</strong></p>
+<ul class="detail-list">
+<li>An inbox only reacts to things that already happened. Timers let the agent <strong>reach out to you first</strong>.</li>
+<li>There are two kinds:</li>
+<li><strong>Follow-up:</strong> a deadline the agent sets for itself, e.g. &quot;check Thursday whether this client replied.&quot; It decides to do this from context, without being told.</li>
+<li><strong>Schedule:</strong> a fixed repeating cadence, e.g. a daily report.</li>
+<li><strong>Important detail:</strong> timers never start the agent directly. A scheduler checks timers periodically and <strong>drops due ones into the inbox as events</strong>. Everything comes through one front door and one worker, so timers can&#x27;t cause duplicate runs.</li>
+</ul>
+<p class="detail-line"><strong>Piece 3: An always-on machine:</strong></p>
+<ul class="detail-list">
+<li>The agent sleeps most of the time, but <strong>the machine can&#x27;t</strong>. On a laptop, your agent and its routines stop when the lid closes.</li>
+<li>Nate&#x27;s fix is to run the Telegram agent on a <strong>Hostinger VPS</strong>.</li>
+</ul>
+<p class="detail-line"><strong>Nate&#x27;s actual setup:</strong></p>
+<ul class="detail-list">
+<li><strong>Telegram to Claude Code agent, running 24/7</strong>:</li>
+<li>It&#x27;s controlled through Telegram.</li>
+<li>It <strong>restarts itself 5 seconds after any crash</strong>.</li>
+<li>It depends on the inbox pattern, so messages sent during a crash are still waiting when it comes back.</li>
+<li><strong>Daily content system (a schedule-type timer)</strong>:</li>
+<li>Every morning it pulls YouTube and AI news, plus comments and community posts.</li>
+<li>It <strong>pitches video ideas</strong> and gives him a daily overview of the business.</li>
+<li><strong>Follow-up timers:</strong> the agent sets its own check-ins based on conversation context.</li>
+</ul>
+<p class="detail-line"><strong>Gaps in this transcript:</strong></p>
+<ul class="detail-list">
+<li>The transcript cuts off during the hosting section, so <strong>the remaining pieces of the five aren&#x27;t covered here</strong>.</li>
+<li>The video doesn&#x27;t show code or name a repo for the inbox, worker, or scheduler. It describes the architecture only.</li>
+<li>No direct link to Anthropic&#x27;s playbook is given.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://hostinger.com/nateherk10" target="_blank" rel="noopener" class="detail-link">Hostinger VPS (code NATEHERK for 10% off annual)</a>: the always-on box his Telegram agent runs on (sponsor)</li>
+<li><a href="https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=always-on-agents&amp;sl=yt_always-on-agents" target="_blank" rel="noopener" class="detail-link">Free AI OS Template</a>: Nate&#x27;s template for his agent &quot;operating system&quot; (opt-in required)</li>
+<li>Free Claude Code mods: hosted on Skool (`skool.com/ai-a…`); the URL is cut off in the description, so get it from the video page</li>
+<li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" class="detail-link">Claude Code</a>: the agent runtime behind his Telegram bot</li>
+<li><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener" class="detail-link">Telegram Bot API</a>: the chat interface he uses to talk to the agent</li>
+<li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener" class="detail-link">Anthropic Engineering</a>: likely home of the playbook (not linked in the video)</li>
+</ul>
+<p class="detail-line"><strong>Build-it-yourself checklist (from the architecture described):</strong></p>
+<ul class="detail-list">
+<li>One `events` table per user with fields like `id`, `source`, `payload`, `status`, `claimed_at`, `attempts`.</li>
+<li>A single worker that claims all pending rows for a user, runs Claude over the batch, writes state, and marks the rows done.</li>
+<li>A `timers` table with `due_at` and `kind` (`followup` or `schedule`), plus a scheduler tick that moves due timers into `events`.</li>
+<li>A process supervisor with fast auto-restart (Nate&#x27;s restarts in 5 seconds).</li>
+<li>A machine that stays on: a VPS, or a home server that never sleeps.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you already run a scheduled pipeline, adding an event inbox and agent-set follow-up timers is what turns it from a cron job into an agent that acts for you.</p></section>
+</div>
+</body>
+</html>
