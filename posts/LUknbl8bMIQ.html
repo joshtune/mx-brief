@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience) — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Cole Medin</div>
+    <h1>THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)</h1>
+    <div class="meta">
+      <span>Cole Medin · 2026-12-21 · 5,054 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=LUknbl8bMIQ" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/LUknbl8bMIQ/mqdefault.jpg" alt="">
+  <div class="tldr">Judge whole agent conversations, not single responses.</div>
+  <p class="why">Every turn can pass its check while the user still fails to get what they came for, and mx-workflow&#x27;s quality gates mostly check one step at a time, so this is the blind spot to close next.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Cole argues that judging agents one response at a time misses the real failures. He calls the full-conversation view &quot;agent experience&quot; (AX). He shows how to grade it yourself with a Claude Code skill he built, then pitches Conviva (a sponsor) for doing it at scale.</p>
+<p class="detail-line"><strong>The killer stat:</strong></p>
+<ul class="detail-list">
+<li>300 simulated customer conversations with a deliberately rough customer support agent for a fake outdoor gear store (search catalog, add to cart, track orders)</li>
+<li><strong>63</strong> conversations had an LLM-as-judge score of <strong>≥0.8 on every single turn</strong></li>
+<li>Only <strong>8 of those 63</strong> customers actually got what they came for (the agent helped them buy the product before the chat ended)</li>
+<li>In the other 55, the simulated user gave up and bought the item through the store by hand. Every turn graded &quot;good&quot; and the outcome was still a failure.</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Trace everything:</strong> every production conversation goes into LangSmith (his go-to), including tool calls, responses and store actions</li>
+<li><strong>Per-turn evals stay:</strong> LLM-as-judge still scores each response (right tool? good format?). It&#x27;s necessary but not enough.</li>
+<li><strong>Simulated users at volume:</strong> Claude Code plays the customer 300 times with deliberate variety: item in stock or not, knows exactly what they want or is just browsing, etc. It talks to the agent *and* uses the store directly.</li>
+<li><strong>Outcome-level grading:</strong> a Claude Code skill reviews whole conversations and asks whether the user got what they came for</li>
+<li><strong>Failure signals to look for:</strong> user repeats themselves, user corrects the agent, user gives up and does it themselves</li>
+<li><strong>Start small:</strong> sample a handful of production conversations every week and grade the whole experience. He says you&#x27;ll find fixes right away.</li>
+<li><strong>Scale:</strong> for tens of thousands of conversations a week, he shows Conviva (sponsor) and the lessons from how they run it</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.langchain.com/langsmith" target="_blank" rel="noopener" class="detail-link">LangSmith</a>: tracing and evals, Cole&#x27;s default for production agents</li>
+<li><a href="https://langfuse.com" target="_blank" rel="noopener" class="detail-link">Langfuse</a>: open-source tracing and evals, named as the typical per-response eval setup</li>
+<li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" class="detail-link">Claude Code</a>: acts as both the simulated customer and the whole-conversation grader (through his custom skill)</li>
+<li><a href="https://www.conviva.com" target="_blank" rel="noopener" class="detail-link">Conviva</a>: sponsor, agent-experience analytics at enterprise scale</li>
+<li>AX eval skill: Cole&#x27;s Claude Code skill. The transcript doesn&#x27;t give its URL; check the video description or <a href="https://github.com/coleam00" target="_blank" rel="noopener" class="detail-link">github.com/coleam00</a></li>
+<li><a href="https://github.com/coleam00/Archon" target="_blank" rel="noopener" class="detail-link">Archon</a>: Cole&#x27;s harness and orchestration project, for context on how he builds</li>
+</ul>
+<p class="detail-line"><strong>What Cole is doing differently now:</strong></p>
+<ul class="detail-list">
+<li>Moving from &quot;is each step good?&quot; to <strong>&quot;did the person reach their goal?&quot;</strong> as the main metric</li>
+<li>Using <strong>Claude Code as a test user</strong> that runs many varied personas, not just as a coder</li>
+<li>Shipping evals <strong>as a skill</strong>: a reusable, portable procedure rather than platform config</li>
+<li>Deliberately running a <strong>flawed agent</strong> so the failure modes show up</li>
+</ul>
+<p class="detail-line"><strong>How mx-workflow could improve from this (<a href="https://github.com/joshtune/mx-workflow" target="_blank" rel="noopener" class="detail-link">repo</a>):</strong></p>
+<ul class="detail-list">
+<li><strong>Same blind spot:</strong> `/mx:validate`, `/mx:ratchet` and `mx-quality-keeper` work like per-turn LLM judges. Every gate can pass while the user still had to step in and fix things by hand.</li>
+<li><strong>Add an outcome metric:</strong> for `/mx:build` and `/mx:loop`, define success as &quot;shipped with zero manual rework&quot; (PR merged and no hand edits or reverts afterward), not &quot;all checks green&quot;</li>
+<li><strong>New `/mx:session-audit` skill:</strong> each week, sample Claude Code session transcripts (`~/.claude/projects/*/*.jsonl`) and grade whole sessions. Flag cases where the user repeated an instruction, corrected the agent (&quot;no, I meant…&quot;), or edited files themselves after the agent stopped.</li>
+<li><strong>Simulated-user harness for the skills:</strong> have Claude act as varied users (vague PRD, tightly specified ticket, request that changes mid-build) driving `/mx:build` and `/mx:prd` end to end, then grade the outcome rather than each step</li>
+<li><strong>Feed it back:</strong> turn the patterns you find into skill or CLAUDE.md changes, like Cole&#x27;s weekly loop</li>
+<li><strong>Package it as a skill</strong> so it ships with the plugin and runs on any project that installs mx-workflow</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> mx-workflow already has strong per-step gates. Grading whole sessions on outcome is the missing layer, and it&#x27;s the clearest step up for your Claude agent skills.</p></section>
+</div>
+</body>
+</html>
