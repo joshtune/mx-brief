@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Asked AI to Make Itself Run Twice as Fast — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Alex Ziskind</div>
+    <h1>I Asked AI to Make Itself Run Twice as Fast</h1>
+    <div class="meta">
+      <span>Alex Ziskind · 2026-12-22 · 74,744 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=i3x7ErmNEBU" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/i3x7ErmNEBU/mqdefault.jpg" alt="">
+  <div class="tldr">AI agent writes GPU code to beat llama.cpp on AMD</div>
+  <p class="why">Skip it unless you want the test rig: an AMD Strix Halo box plus a Radeon R9700 workstation GPU, and the video gives no prices or Mac mini comparison.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Alex tells an AI agent to beat llama.cpp by 2x on AMD hardware by writing custom GPU code inside tinygrad.</p>
+<p class="detail-line"><strong>Machines used (your actual question):</strong></p>
+<ul class="detail-list">
+<li><strong>AMD Strix Halo box</strong> — the main test machine. Measured memory bandwidth is <strong>243 GB/s</strong>.</li>
+<li><strong>AMD Radeon R9700</strong> — a workstation GPU, also tested.</li>
+<li><strong>Mac:</strong> he opens with a callback to the last video, where he plugged an Nvidia GPU into a Mac via tinygrad. No Mac mini is benchmarked in this section.</li>
+<li><strong>Prices:</strong> none are given in the transcript. The Amazon gear links in the description are cut off, so check them there.</li>
+<li><strong>Mac mini comparison (my read, not from the video):</strong> token generation is limited by memory bandwidth. The Strix Halo&#x27;s 243 GB/s is roughly Mac mini M4 Pro territory (about 273 GB/s spec). It is well above the base M4 mini (about 120 GB/s). Check current prices on both before you buy.</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Prompt reading (prefill) and token writing (decode) are two separate speeds, and he measures both.</li>
+<li>Models are squeezed to about 4-bit. A 56 GB model becomes about 14 GB, which is faster but slightly less exact.</li>
+<li>Each generated token reads the whole model file from memory, so memory bandwidth sets the top speed.</li>
+<li><strong>Stock tinygrad on Strix Halo:</strong> prompt reading under 1/5 of llama.cpp speed, and writing down to about 1/3 on three of four models.</li>
+<li><strong>Agent-written GPU code for that exact chip:</strong> beat llama.cpp on all four models. Prompt reading was 1.3-1.5x faster.</li>
+<li><strong>Token generation hit a wall:</strong> about the same as llama.cpp at best. On the 27B model the custom code read 214 GB/s, which is 88% of the 243 GB/s the memory can deliver, and llama.cpp is just as close to that limit.</li>
+<li><strong>Conclusion:</strong> better GPU code alone can&#x27;t give 2x on this machine. The transcript cuts off as he teases a different engine that writes faster on the same box.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://github.com/tinygrad/tinygrad" target="_blank" rel="noopener" class="detail-link">tinygrad</a> — small ML framework he had the agent extend with custom AMD GPU code</li>
+<li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener" class="detail-link">llama.cpp</a> — the baseline engine, which runs on Nvidia, AMD, Apple, Intel and CPU</li>
+<li><a href="http://chatllm.abacus.ai/ltf" target="_blank" rel="noopener" class="detail-link">ChatLLM by Abacus AI</a> — sponsor, a multi-model chat and agent subscription from $10/month</li>
+<li><a href="http://deepagent.abacus.ai/ltf" target="_blank" rel="noopener" class="detail-link">Abacus AI DeepAgent</a> — sponsor, agent product</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Treat the Strix Halo box as a roughly Mac-mini-Pro-class machine for local LLM speed, since both are bandwidth-limited. This video has no price or Mac mini numbers, so look for those elsewhere.</p></section>
+</div>
+</body>
+</html>
