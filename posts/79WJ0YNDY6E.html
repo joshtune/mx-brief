@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Building Claude Skills. Run Skill Loops Instead. — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Nate Herk | AI Automation</div>
+    <h1>Stop Building Claude Skills. Run Skill Loops Instead.</h1>
+    <div class="meta">
+      <span>Nate Herk | AI Automation · 2026-12-23 · 34,509 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/79WJ0YNDY6E/mqdefault.jpg" alt="">
+  <div class="tldr">Auto-optimize Claude Code skills in a self-improving loop</div>
+  <p class="why">Nate hands over a free &#x27;skill loop&#x27; skill that cut his six skills&#x27; runtime and cost roughly in half while quality scores went up, and he shows the exact loop mechanics so you can copy them.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> A Claude Code skill (the &#x27;skill loop&#x27;) that runs another skill repeatedly, finds the wasted actions, tests fixes on a copy, and keeps the changes only if blind judges say quality held.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Baseline run:</strong> it runs the target skill and records time, number of actions, and cost.</li>
+<li><strong>Waste hunt:</strong> it reads through every single action the skill took and flags the wasteful ones.</li>
+<li><strong>Safe sandbox:</strong> it makes a copy of the skill and edits that copy. The live skill (&#x27;prod&#x27;) is never touched during the loop.</li>
+<li><strong>Re-run and judge:</strong> it runs the modified copy again, and blind judges score the output so quality can&#x27;t quietly slip.</li>
+<li><strong>Loop:</strong> run, find waste, iterate, judge, repeat until done.</li>
+<li><strong>Origin:</strong> the idea came from a podcast with Felix from the Anthropic team about being more ambitious with AI. Nate&#x27;s takeaway was to stop hand-feeding feedback to skills and let the agent improve them.</li>
+</ul>
+<p class="detail-line"><strong>Results (6 skills tested):</strong></p>
+<ul class="detail-list">
+<li><strong>Time (three examples shown):</strong> 14 to 8 min, 33 to 16 min, 35 to 20 min.</li>
+<li><strong>Cost (three examples shown):</strong> $4 to $2, $4 to $2, $7 to $2. Cost fell because the skills took fewer actions.</li>
+<li><strong>Quality (judge scores):</strong> 7.4 to 8, 7.5 to 8.3, 7.5 to 8. None dropped.</li>
+<li><strong>Totals across all six:</strong> 92 min and almost $20 before, 49 min and $8.90 after. That&#x27;s about half the time and half the cost.</li>
+<li><strong>Worked example:</strong> the AIS carousel skill takes a raw input (a tweet, a news story, or just &#x27;make a carousel about this&#x27;). It researches by scraping X and the news, pulls B-roll, and may generate AI images or video. Time, actions and cost all dropped while the output held up. His sample carousel was about Grok bots talking to each other, with an AI-generated image, X images, quotes and benchmarks.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&amp;el=skill-loop&amp;hcategory=youtube-videos&amp;utm_campaign=free-group" target="_blank" rel="noopener" class="detail-link">Skill Loop skill (free, Skool classroom)</a> — the downloadable skill. It sits behind his Skool community, so expect a signup.</li>
+<li><strong>Claude Code</strong> — the agent that runs the skills and the loop.</li>
+<li><strong>AIS carousel skill</strong> — Nate&#x27;s own demo target. It is not linked in the portion of the transcript provided.</li>
+<li><strong>Discovery Call Cheat Sheet</strong> — a sales lead magnet from the sponsor segment. Unrelated to the technique, so skip it.</li>
+<li><strong>No GitHub repo is mentioned.</strong> The transcript cuts off during the carousel walkthrough, so any later tooling or setup steps aren&#x27;t covered here.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The pattern is portable: baseline metrics, waste analysis, edit a copy, blind-judge, loop. You can rebuild it for any skill or agent workflow even if you skip his packaged version, and the savings compound the more skills you run.</p></section>
+</div>
+</body>
+</html>
