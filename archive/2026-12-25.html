@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Brief &mdash; 2026-12-25</title>
+    <style>
+    :root {
+        --background: oklch(0.12 0 0);
+        --foreground: oklch(0.93 0 0);
+        --card: oklch(0.17 0.005 260);
+        --card-foreground: oklch(0.93 0 0);
+        --muted: oklch(0.269 0 0);
+        --muted-foreground: oklch(0.6 0 0);
+        --border: oklch(1 0 0 / 8%);
+        --accent-blue: oklch(0.7 0.15 250);
+        --accent-green: oklch(0.7 0.15 155);
+        --accent-amber: oklch(0.75 0.15 75);
+        --accent-purple: oklch(0.7 0.12 300);
+        --radius: 0.5rem;
+        --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: var(--font-sans);
+        background: var(--background);
+        color: var(--foreground);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+    }
+
+    /* === HEADER === */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+    }
+
+    .subtitle { color: var(--muted-foreground); font-size: 0.75rem; margin-top: 0.25rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .archive-btn, .back-link {
+        color: var(--muted-foreground);
+        text-decoration: none;
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: all 0.15s;
+    }
+    .archive-btn:hover, .back-link:hover {
+        color: var(--foreground);
+        border-color: var(--muted-foreground);
+    }
+
+    /* === CARDS === */
+    .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .card h2 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: -0.015em;
+    }
+
+    .card p { color: var(--card-foreground); }
+
+    .muted { color: var(--muted-foreground); font-size: 0.875rem; }
+    .muted-sm { color: var(--muted-foreground); font-size: 0.75rem; margin-top: 0.25rem; }
+
+    /* === HERO SUMMARY === */
+    .hero {
+        margin-bottom: 1.5rem;
+    }
+    .summary {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, oklch(0.95 0 0), var(--accent-blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .badge-sm {
+        padding: 0.125rem 0.5rem;
+        font-size: 0.6875rem;
+    }
+
+    /* === CROSSOVERS === */
+    .crossovers-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .crossover-item {
+        padding: 0.5rem 0;
+    }
+    .crossover-item h3 {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-purple);
+        margin-bottom: 0.375rem;
+    }
+    .perspectives { display: flex; flex-direction: column; gap: 0.125rem; }
+    .perspective {
+        padding: 0.125rem 0;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+    }
+    .perspective-channel {
+        font-weight: 700;
+        font-size: 0.6875rem;
+        color: var(--accent-blue);
+        display: inline;
+        margin-right: 0.375rem;
+    }
+    .perspective p { color: var(--card-foreground); display: inline; }
+    .so-what {
+        margin-top: 0.5rem;
+        padding-top: 0.375rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--accent-amber);
+    }
+
+    /* === CHANNEL SECTIONS === */
+    .channel-card { }
+    .channel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+    .channel-name-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .channel-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .channel-header h2 {
+        margin-bottom: 0;
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+        color: var(--accent-blue);
+    }
+    .ch-count {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        color: var(--accent-green);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    .channel-takeaway {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--foreground);
+        margin-bottom: 0.75rem;
+        font-style: italic;
+    }
+
+    /* === TOOLS & TECH === */
+    .tools-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .tool-row {
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 0.8);
+    }
+    .tool-name {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+    .tool-context {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--card-foreground);
+    }
+
+    .sentiment-pos { background: oklch(0.35 0.15 145); color: oklch(0.85 0.15 145); }
+    .sentiment-neg { background: oklch(0.35 0.15 25); color: oklch(0.85 0.15 25); }
+    .sentiment-mix { background: oklch(0.35 0.12 80); color: oklch(0.85 0.12 80); }
+    .sentiment-neu { background: var(--accent); color: var(--foreground); }
+
+
+    /* === CHANNEL VIDEOS COLLAPSED === */
+    .channel-videos > summary {
+        font-size: 0.75rem;
+        color: var(--accent-blue);
+        cursor: pointer;
+        padding: 0.25rem 0;
+        user-select: none;
+        letter-spacing: 0.03em;
+    }
+    .channel-videos > summary:hover { color: oklch(0.85 0.15 250); }
+    .channel-videos > .video-list { margin-top: 0.5rem; }
+
+    /* === SEEN SECTION === */
+    .seen-section {
+        margin-top: 0.75rem;
+        border-top: 1px solid var(--border);
+        padding-top: 0.5rem;
+    }
+    .seen-section > summary {
+        font-size: 0.8125rem;
+        color: var(--muted-foreground);
+        cursor: pointer;
+        padding: 0.25rem 0;
+        user-select: none;
+    }
+    .seen-section > summary:hover { color: var(--foreground); }
+    .seen-section > .video-list { margin-top: 0.5rem; opacity: 0.75; }
+
+    /* === SECTION TITLES === */
+    .section-title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 2rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--border);
+    }
+    .creator-title { color: var(--accent-blue); border-color: var(--accent-blue); }
+    .shipped-title { color: var(--accent-green); border-color: var(--accent-green); }
+    .buzz-title { color: var(--accent-amber); border-color: var(--accent-amber); }
+
+    /* === BUZZING === */
+    .buzz-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .buzz-item { padding: 0.25rem 0; }
+    .buzz-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .buzz-handle {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--accent-amber);
+    }
+    .buzz-age {
+        font-size: 0.6875rem;
+        color: var(--muted-foreground);
+        margin-left: auto;
+    }
+    .buzz-tweet {
+        font-size: 0.8125rem;
+        color: var(--card-foreground);
+        margin-top: 0.25rem;
+        line-height: 1.4;
+    }
+
+    /* === TOOL UPDATES === */
+    .tool-section-title { color: var(--accent-green) !important; }
+    .tool-link { justify-content: space-between; }
+    .tool-version {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        font-family: var(--font-mono);
+        color: var(--accent-green);
+        background: oklch(0.2 0.08 155);
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    /* === VIDEO CONTEXT === */
+    .video-context {
+        padding: 0.125rem 0.75rem 0.25rem;
+    }
+    .video-about {
+        font-size: 0.75rem;
+        color: var(--card-foreground);
+        line-height: 1.3;
+    }
+    .video-why {
+        font-size: 0.6875rem;
+        color: var(--accent-green);
+        line-height: 1.3;
+        margin-top: 0.125rem;
+        font-style: italic;
+    }
+
+    /* === EXPANDABLE DETAILS === */
+    .video-details {
+        padding: 0 0.75rem 0.5rem;
+    }
+    .video-details summary {
+        font-size: 0.6875rem;
+        color: var(--accent-blue);
+        cursor: pointer;
+        padding: 0.25rem 0;
+        user-select: none;
+        letter-spacing: 0.03em;
+    }
+    .video-details summary:hover { color: oklch(0.85 0.15 250); }
+    .detail-body {
+        padding: 0.5rem 0;
+    }
+    .detail-hook {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--foreground);
+        margin-bottom: 0.375rem;
+    }
+    .detail-line {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--card-foreground);
+        margin-bottom: 0.25rem;
+    }
+    .detail-line strong {
+        color: var(--foreground);
+    }
+    .detail-list {
+        padding-left: 1.25rem;
+        margin: 0.25rem 0 0.5rem;
+    }
+    .detail-list li {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--card-foreground);
+        margin-bottom: 0.125rem;
+    }
+    .detail-list li strong {
+        color: var(--foreground);
+    }
+    .detail-link {
+        color: var(--accent-blue);
+        text-decoration: none;
+        border-bottom: 1px solid oklch(0.7 0.15 250 / 30%);
+    }
+    .detail-link:hover {
+        color: oklch(0.85 0.15 250);
+        border-bottom-color: oklch(0.85 0.15 250);
+    }
+
+    /* === CROSSOVER DETAILS === */
+    .crossover-head { }
+    .crossover-details summary {
+        font-size: 0.6875rem;
+        color: var(--accent-blue);
+        cursor: pointer;
+        margin-top: 0.25rem;
+        letter-spacing: 0.03em;
+    }
+    .crossover-details summary:hover { color: oklch(0.85 0.15 250); }
+    .crossover-details .perspectives { margin-top: 0.375rem; }
+
+    /* === VIDEO LIST === */
+    .video-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .video-row {
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 0.8);
+        overflow: hidden;
+        transition: border-color 0.15s;
+    }
+    .video-row:hover { border-color: var(--muted-foreground); }
+
+    .video-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .thumbnail {
+        width: 120px;
+        height: 68px;
+        object-fit: cover;
+        border-radius: calc(var(--radius) * 0.6);
+        flex-shrink: 0;
+    }
+
+    .video-info { flex: 1; min-width: 0; }
+    .video-title {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.01em;
+    }
+    .one-liner {
+        font-size: 0.6875rem;
+        color: var(--muted-foreground);
+        line-height: 1.3;
+        margin-top: 0.125rem;
+    }
+    .video-meta { font-size: 0.625rem; color: var(--muted-foreground); margin-top: 0.125rem; }
+
+    .video-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+        white-space: nowrap;
+    }
+
+    .video-row-actions {
+        padding: 0 0.75rem 0.5rem;
+    }
+
+    .read-more {
+        display: inline-block;
+        font-size: 0.75rem;
+        color: oklch(0.7 0.15 250);
+        text-decoration: none;
+        padding: 0.125rem 0.625rem;
+        border: 1px solid oklch(0.7 0.15 250 / 30%);
+        border-radius: 999px;
+        transition: all 0.15s;
+    }
+    .read-more:hover {
+        background: oklch(0.7 0.15 250 / 10%);
+        border-color: oklch(0.7 0.15 250);
+    }
+
+    .badge-green {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.625rem;
+        font-weight: 700;
+        border-radius: 999px;
+        background: oklch(0.25 0.12 155);
+        color: var(--accent-green);
+        letter-spacing: 0.02em;
+    }
+
+    /* === ARCHIVE === */
+    .archive-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .archive-link {
+        display: block;
+        padding: 0.75rem 1rem;
+        color: var(--foreground);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        transition: border-color 0.15s;
+    }
+    .archive-link:hover { border-color: var(--muted-foreground); }
+
+    /* === FOOTER === */
+    footer {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 640px) {
+        .container { padding: 1rem; }
+        .thumbnail { width: 80px; height: 45px; }
+        .video-link { gap: 0.75rem; padding: 0.5rem; }
+        .header { flex-direction: column; gap: 0.75rem; }
+    }
+</style>
+</head>
+<body>
+    <div id="gate" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--background);">
+        <div style="text-align:center;">
+            <h1 style="font-size:1.5rem;font-weight:800;text-transform:uppercase;color:var(--foreground);margin-bottom:1rem;">Morning Brief</h1>
+            <input id="pass" type="password" placeholder="passcode" autofocus
+                style="background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius);padding:0.5rem 1rem;font-size:1rem;text-align:center;outline:none;" />
+            <p id="pass-err" style="color:oklch(0.7 0.15 25);font-size:0.75rem;margin-top:0.5rem;display:none;">wrong passcode</p>
+        </div>
+    </div>
+    <div id="content" style="display:none;">
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Morning Brief</h1>
+                <p class="subtitle">2026-12-25 &middot; 19 sources</p>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+                <a href="/mx-brief/browse.html" class="archive-btn">Browse</a>
+                <a href="/mx-brief/articles/" class="archive-btn">Articles</a>
+                <a href="/mx-brief/archive/" class="archive-btn">Archive</a>
+            </div>
+        </header>
+
+        
+        <section class="hero">
+            <p class="summary">Opus effort levels got a head-to-head ski-game bake-off and the winner wasn&#x27;t the max setting, so quit burning tokens on &#x27;high&#x27; by default.</p>
+        </section>
+
+        <h2 class="section-title creator-title">What Creators Are Saying</h2>
+        
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/rjiskq1h4EjTgsqvP_BOsnpwCdHUHKvSo00RmUraoWqDuHQN6RAUMdo1ircHs0ZcKQrrWNvukEs=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Nate Herk | AI Automation</h2>
+                </div>
+                <span class="ch-count">2 new</span>
+            </div>
+            <p class="channel-takeaway">Nate built the same ski game at four Opus effort levels and the surprise winner wasn&#x27;t the priciest tier, so test your effort setting before you pay for it.</p>
+            
+            <details class="channel-videos">
+                <summary>2 videos</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=F3jDSASTx6w" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/F3jDSASTx6w/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Opus 5.6 Built Me the Same Game at Every Effort Level</p>
+            </div>
+            <div class="video-stats">
+                <span>10.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Same game, four Opus effort levels, surprising winner</p><p class="video-why">Nate ran an identical build at low, medium, high and extra high effort and found more effort didn&#x27;t mean a better game, which could change the effort setting you default to.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A head-to-head test where Opus 5.6 built the same physics-driven game at four effort levels (low, medium, high, extra high), then Nate played each build and compared feel and cost.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Opus 5.6 ran for about 72 hours straight across the four effort levels, with the same game spec for each.</li>
+<li>Nate played each result and judged the physics: crashing into a tree, getting taken out by a fence, and colliding with an NPC (both end up on the ground and the NPC doesn&#x27;t help).</li>
+<li>He compared final costs across the runs, but the transcript excerpt doesn&#x27;t give the numbers.</li>
+<li><strong>His ranking:</strong> high &gt; low &gt; medium &gt; extra high.</li>
+<li><strong>Extra high:</strong> felt delayed and laggy.</li>
+<li><strong>High and low:</strong> felt much more responsive. Low was also noticeably easier to control.</li>
+<li><strong>Takeaway:</strong> more effort doesn&#x27;t reliably produce better output.</li>
+<li><strong>Habit change:</strong> he normally defaults Opus 5.6 to medium for everyday tasks. After this he plans to test low on many more tasks.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>No repos, links or tool names appear in the transcript or description.</li>
+<li>The only tool is Opus 5.6 and its effort setting.</li>
+<li>The game&#x27;s prompt, stack and cost breakdown are probably shown on screen. Check the video itself, since I won&#x27;t guess at them.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you pay for effort by default, this is a cheap sanity check. Low effort may match or beat higher settings on gameplay-style builds, but this is a single run per level and a subjective feel test, not a benchmark.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=tQfzIHSw2ds" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/tQfzIHSw2ds/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Had Opus 5.6 Build Me the Same Game at Every Effort Level</p>
+            </div>
+            <div class="video-stats">
+                <span>48.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Opus 5.6 builds one ski game at four effort levels</p><p class="video-why">It shows how to run long autonomous agent builds in parallel worktrees, with real cost numbers and a blind-test judging loop you can copy, though the transcript only covers the low-effort run.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Nate gave Claude Opus 5.6 one long goal prompt, a realistic open-world browser ski game. He ran it in four sessions (low, medium, high, extra high effort), each capped at 72 hours, then compared quality and cost.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The goal prompt:</strong> Build a realistic open-world skiing game that runs in the browser. All design decisions are left to the agents, and they&#x27;re told not to stop until it&#x27;s truly finished or the 72h cap hits.</li>
+<li><strong>Core loop:</strong> Open mountain with no loading screens. You ski down, ride a lift up, then pick a new way down.</li>
+<li><strong>Quality bar:</strong> Gameplay should look like someone skied behind the player and filmed it.</li>
+<li><strong>Content checklist:</strong> At least 8 runs, 3 lifts, a terrain park, races, tricks, other skiers, and varied lighting and weather.</li>
+<li><strong>Finish line:</strong> All requirements checked off, plus AI judges comparing real ski footage against game footage to see if they can tell the difference.</li>
+<li><strong>Setup:</strong> A new project with a &#x27;game manager&#x27; tool to track the sessions and fire off prompts. Each effort level ran in its own local git worktree, so the four builds stayed isolated.</li>
+<li><strong>Sub-agents:</strong> Opus 5.6 chose on its own to delegate work to sub-agents.</li>
+<li><strong>Self-testing:</strong> The agent built the game, spun up a browser, played it, hunted for bugs, fixed and optimized, then repeated. These are the &#x27;play reviews&#x27;.</li>
+<li><strong>Blind tests:</strong> Rounds where the agent compares real skiing footage with its own game visually, then iterates on the gaps.</li>
+</ul>
+<p class="detail-line"><strong>Results for the LOW run (the only one in the transcript excerpt):</strong></p>
+<ul class="detail-list">
+<li><strong>Cost:</strong> $377.12 at API pricing. Nate ran it on his subscription to burn usage before the reset on Christmas day.</li>
+<li><strong>Sub-agent share:</strong> $214 of that.</li>
+<li><strong>Iteration counts:</strong> 16 play reviews and 23 blind-test rounds.</li>
+<li><strong>Game:</strong> Called &#x27;Mount Ilane&#x27;. About 20-30s to load, with a trail map, settings and controls.</li>
+<li><strong>What worked:</strong> Tuck for speed, jumps and spins that score points, crashes, lifts (F to ride, space to skip), a timed race with 20 gates, a time-of-day switch (night, golden hour), snowfall, and good sound.</li>
+<li><strong>What didn&#x27;t:</strong> Tight turns felt limited. Collisions with other skiers just push you aside. The player clips into a cement-like object and through lift bars and poles. Gate-miss rules were unclear.</li>
+<li><strong>Takeaway:</strong> Even the cheapest tier produced a playable, good-looking game.</li>
+<li><strong>Not covered:</strong> The transcript cuts off before the medium, high and extra-high reviews, so those costs and quality comparisons aren&#x27;t in what I have.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.anthropic.com/claude" target="_blank" rel="noopener" class="detail-link">Claude Opus 5.6</a> — the model run at four effort levels, delegating to sub-agents</li>
+<li>Git worktrees — one isolated local worktree per effort level</li>
+<li>A &#x27;game manager&#x27; tool (name and link not given in the transcript) — tracked the sessions and sent prompts</li>
+<li>Browser playtesting — the agent launched the game itself for play reviews, and Nate played each build in his own browser</li>
+<li><a href="https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-56-ski&amp;sl=yt_opus-56-ski" target="_blank" rel="noopener" class="detail-link">FREE First Client SOP</a> — Nate&#x27;s lead magnet (promo)</li>
+<li><a href="https://www.skool.com/ai-automation-society-plus/about?el=opus-56-ski" target="_blank" rel="noopener" class="detail-link">AI Automation Society Plus</a> — his paid community (promo; description link truncated)</li>
+<li>No GitHub repo or prompt file is linked in the visible description. The full goal prompt wasn&#x27;t read out, so you&#x27;d have to rebuild it from the requirements above.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It gives you a repeatable recipe for long-horizon agent work: a clear checklist, isolated worktrees per variant, self-play review loops, and a blind visual judge as the stopping condition. It also gives real cost numbers, like $377 for a low-effort run with 57% going to sub-agents.</p></div>
+        </details>
+    </div></div>
+            </details>
+            <details class="seen-section">
+                <summary>8 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=-_oJISSTDUU" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/-_oJISSTDUU/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How Claude Code&#x27;s Creator ACTUALLY Uses It</p>
+            </div>
+            <div class="video-stats">
+                <span>43.2K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Nate recaps 12 workflow tips from Claude Code&#x27;s creator</p><p class="video-why">It&#x27;s a fast, secondhand checklist of how Claude Code&#x27;s creator works, but Nate builds nothing on screen and shows no repos, so treat it as a reading list, not a tutorial.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A ~4-minute recap of 12 tips the Claude Code creator posted about his own workflow, narrated by Nate with no demo and no build. The transcript contains no repos or links, and Nate&#x27;s only offer is a free &quot;AI operating system&quot; template, delivered if you comment AIOS.</p>
+<p class="detail-line"><strong>How it works (the 12 tips, as Nate relays them):</strong></p>
+<ul class="detail-list">
+<li><strong>1. Projects over CLI:</strong> ~95% of work happens in projects and ~5% via tag. He hardly touches the CLI anymore because juggling threads got old. (The transcript is ambiguous about the exact product surfaces, so check the original post.)</li>
+<li><strong>2. Run everything in the cloud:</strong> Sessions are no longer local. He can switch between laptops and his phone with no switching pain.</li>
+<li><strong>3. Auto mode for everything:</strong> This is just a permission setting.</li>
+<li><strong>4. Give Claude a way to check its work:</strong> He wrote his own skill called `verify`. Nate stresses that verification is the biggest lever.</li>
+<li><strong>5. Routines, heavily:</strong> He uses them for boring maintenance humans forget, like deleting dead code and fuzzing the app to find crashes.</li>
+<li><strong>6. Goal, not instructions:</strong> He gives a high-level goal and the reason for it, then says &quot;go figure it out.&quot; No micromanaging.</li>
+<li><strong>7. Connect tools and MCPs:</strong> He uses a few constantly: GitHub, Datadog, Slack, BigQuery and Google Docs. The point is giving Claude the context it needs to do the job right.</li>
+<li><strong>8. Write down principles:</strong> Product, design and security principles are documented so teammates and agents both see what matters to him. This keeps agent output closer to what he pictured.</li>
+<li><strong>9. Automate code review, stewarding and approvals:</strong> Humans spend less time reviewing and more time ideating and building. He says reliability and quality went up.</li>
+<li><strong>10. Tell Claude to optimize:</strong> He says &quot;optimize this for X metric,&quot; and it applies to skills and products alike. It&#x27;s the same idea as tip 6.</li>
+<li><strong>11. Ask for explainer videos and artifacts:</strong> He uses them to learn something new or to explain something to his team.</li>
+<li><strong>12. Ask for things you think are too hard:</strong> Try a use case that wasn&#x27;t possible two months ago with the previous model.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener" class="detail-link">Claude Code</a> — the agentic coding tool the whole list is about</li>
+<li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="detail-link">Model Context Protocol</a> — how the GitHub, Datadog, Slack, BigQuery and Google Docs connections work</li>
+<li>GitHub, Datadog, Slack, BigQuery, Google Docs — the MCP integrations named in tip 7</li>
+<li>Custom `verify` skill — his own skill, not published in the transcript, so no link</li>
+<li>Nate&#x27;s &quot;AIOS&quot; template — free, but only delivered by commenting &quot;AIOS&quot; on the video, so no URL</li>
+</ul>
+<p class="detail-line"><strong>Gaps:</strong> There are no repos, no config or skill contents, and no screen-share. The transcript doesn&#x27;t say how `verify` or the routines are set up.</p>
+<p class="detail-line"><strong>Why it matters for you:</strong> You can use the 12 tips as a checklist to audit your own Claude Code setup. The three with the most payoff are a verify skill, scheduled maintenance routines, and goal-level prompts. Get implementation detail from the creator&#x27;s original post, not this video.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=yZc4JE444FM" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/yZc4JE444FM/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Stop Building Claude Skills. Run Skill Loops Instead.</p>
+            </div>
+            <div class="video-stats">
+                <span>9.0K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Auto-optimize Claude Code skills in a self-improving loop</p><p class="video-why">Nate hands over a free &#x27;skill loop&#x27; skill that cut his six skills&#x27; runtime and cost roughly in half while quality scores went up, and he shows the exact loop mechanics so you can copy them.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A Claude Code skill (the &#x27;skill loop&#x27;) that runs another skill repeatedly, finds the wasted actions, tests fixes on a copy, and keeps the changes only if blind judges say quality held.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Baseline run:</strong> it runs the target skill and records time, number of actions, and cost.</li>
+<li><strong>Waste hunt:</strong> it reads through every single action the skill took and flags the wasteful ones.</li>
+<li><strong>Safe sandbox:</strong> it makes a copy of the skill and edits that copy. The live skill (&#x27;prod&#x27;) is never touched during the loop.</li>
+<li><strong>Re-run and judge:</strong> it runs the modified copy again, and blind judges score the output so quality can&#x27;t quietly slip.</li>
+<li><strong>Loop:</strong> run, find waste, iterate, judge, repeat until done.</li>
+<li><strong>Origin:</strong> the idea came from a podcast with Felix from the Anthropic team about being more ambitious with AI. Nate&#x27;s takeaway was to stop hand-feeding feedback to skills and let the agent improve them.</li>
+</ul>
+<p class="detail-line"><strong>Results (6 skills tested):</strong></p>
+<ul class="detail-list">
+<li><strong>Time (three examples shown):</strong> 14 to 8 min, 33 to 16 min, 35 to 20 min.</li>
+<li><strong>Cost (three examples shown):</strong> $4 to $2, $4 to $2, $7 to $2. Cost fell because the skills took fewer actions.</li>
+<li><strong>Quality (judge scores):</strong> 7.4 to 8, 7.5 to 8.3, 7.5 to 8. None dropped.</li>
+<li><strong>Totals across all six:</strong> 92 min and almost $20 before, 49 min and $8.90 after. That&#x27;s about half the time and half the cost.</li>
+<li><strong>Worked example:</strong> the AIS carousel skill takes a raw input (a tweet, a news story, or just &#x27;make a carousel about this&#x27;). It researches by scraping X and the news, pulls B-roll, and may generate AI images or video. Time, actions and cost all dropped while the output held up. His sample carousel was about Grok bots talking to each other, with an AI-generated image, X images, quotes and benchmarks.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&amp;el=skill-loop&amp;hcategory=youtube-videos&amp;utm_campaign=free-group" target="_blank" rel="noopener" class="detail-link">Skill Loop skill (free, Skool classroom)</a> — the downloadable skill. It sits behind his Skool community, so expect a signup.</li>
+<li><strong>Claude Code</strong> — the agent that runs the skills and the loop.</li>
+<li><strong>AIS carousel skill</strong> — Nate&#x27;s own demo target. It is not linked in the portion of the transcript provided.</li>
+<li><strong>Discovery Call Cheat Sheet</strong> — a sales lead magnet from the sponsor segment. Unrelated to the technique, so skip it.</li>
+<li><strong>No GitHub repo is mentioned.</strong> The transcript cuts off during the carousel walkthrough, so any later tooling or setup steps aren&#x27;t covered here.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The pattern is portable: baseline metrics, waste analysis, edit a copy, blind-judge, loop. You can rebuild it for any skill or agent workflow even if you skip his packaged version, and the savings compound the more skills you run.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=vtI-k9Zt_LI" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/vtI-k9Zt_LI/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Claude Code&#x27;s Creator Just Revealed How He ACTUALLY Uses It</p>
+            </div>
+            <div class="video-stats">
+                <span>170.4K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Nate reacts to Boris Cherny&#x27;s 12 Claude Code tips</p><p class="video-why">You get the Claude Code creator&#x27;s current workflow (cloud sessions, Projects, sub-agents) filtered through Nate&#x27;s blunt take on what he&#x27;ll adopt, but it&#x27;s mostly reaction, not a build-along.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Nate walks through a tweet from Boris Cherny (creator of Claude Code) listing 12 tips on how he uses it today, and says where he agrees and what he&#x27;ll change. The transcript I had cuts off during tip 2, so only the first two tips are covered here.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Tip 1: ~95% of work in Projects, ~5% in Slack `@Claude` tagging.</strong></li>
+<li>Boris used to run many terminal tabs, each with its own checkout of the same repo, cycling between them to unblock Claude. He says that fragments your attention.</li>
+<li>Now he runs a few Projects at once and hands each a big task, e.g. &quot;build a local egress proxy&quot;.</li>
+<li>Claude orchestrates sub-agents, then bubbles up to him only when it needs help. One Project does more work than a single session, so he unblocks it less often.</li>
+<li>When he&#x27;s not in Projects, he uses Slack tagging. He rarely uses the CLI, though colleagues still prefer it. His line: no one-size-fits-all.</li>
+<li>Nate has never used Slack tagging. He made a video days earlier called &quot;I&#x27;m begging you to start using projects&quot;.</li>
+<li>His Projects so far are AI Instagram, LinkedIn and YouTube, but he still does most work in local sessions because that&#x27;s what he&#x27;s comfortable with.</li>
+<li>Nate&#x27;s caveat: Boris builds one product, so big scoped Projects fit him. Nate does a lot of general admin and knowledge work and isn&#x27;t sure he wants a new Project per YouTube video.</li>
+<li><strong>Tip 2: Run everything in the cloud.</strong></li>
+<li>Boris&#x27;s pain points with local sessions:</li>
+<li>The laptop has to stay open.</li>
+<li>He had to maintain multiple local checkouts and clean up old git worktrees.</li>
+<li>Too many parallel `tsc` runs crashed the laptop.</li>
+<li>About six months ago he moved all his work to cloud sessions. After some setup the pain went away and Claude can run for hours.</li>
+<li>He still uses local sessions for local-only tasks, like debugging slow wifi or cleaning up the hard drive.</li>
+<li>Nate says this is the real reason he started using Projects. He hit remote-access failures when his desktop updated while he was on vacation, and the push/pull dance when switching between desktop and laptop.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=boris-how-he-uses-claude&amp;sl=yt_boris-how-he-uses-claude" target="_blank" rel="noopener" class="detail-link">FREE AI OS Template</a> — Nate&#x27;s lead-magnet template, linked in the description (promo; not part of the Boris tips)</li>
+<li>Claude Code Projects (cloud sessions) — long-running tasks with sub-agent orchestration that don&#x27;t depend on your laptop</li>
+<li>Claude Code Slack tagging — `@Claude` in Slack to start or drive work</li>
+<li>Claude Code CLI — still used locally for local-only tasks</li>
+<li>No repos were named in the portion of the transcript I had. The tweet itself is only referenced, with no URL.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you want the actual workflow shift (stop babysitting tabs, run long tasks in the cloud), tips 1 and 2 are the useful part. Expect little step-by-step setup, since Nate explains the reasoning and doesn&#x27;t demo it, and the other 10 tips weren&#x27;t in the portion I could see.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=79WJ0YNDY6E" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/79WJ0YNDY6E/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Stop Building Claude Skills. Run Skill Loops Instead.</p>
+            </div>
+            <div class="video-stats">
+                <span>59.9K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Auto-optimize Claude Code skills in a self-improving loop</p><p class="video-why">Nate hands over a free &#x27;skill loop&#x27; skill that cut his six skills&#x27; runtime and cost roughly in half while quality scores went up, and he shows the exact loop mechanics so you can copy them.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A Claude Code skill (the &#x27;skill loop&#x27;) that runs another skill repeatedly, finds the wasted actions, tests fixes on a copy, and keeps the changes only if blind judges say quality held.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Baseline run:</strong> it runs the target skill and records time, number of actions, and cost.</li>
+<li><strong>Waste hunt:</strong> it reads through every single action the skill took and flags the wasteful ones.</li>
+<li><strong>Safe sandbox:</strong> it makes a copy of the skill and edits that copy. The live skill (&#x27;prod&#x27;) is never touched during the loop.</li>
+<li><strong>Re-run and judge:</strong> it runs the modified copy again, and blind judges score the output so quality can&#x27;t quietly slip.</li>
+<li><strong>Loop:</strong> run, find waste, iterate, judge, repeat until done.</li>
+<li><strong>Origin:</strong> the idea came from a podcast with Felix from the Anthropic team about being more ambitious with AI. Nate&#x27;s takeaway was to stop hand-feeding feedback to skills and let the agent improve them.</li>
+</ul>
+<p class="detail-line"><strong>Results (6 skills tested):</strong></p>
+<ul class="detail-list">
+<li><strong>Time (three examples shown):</strong> 14 to 8 min, 33 to 16 min, 35 to 20 min.</li>
+<li><strong>Cost (three examples shown):</strong> $4 to $2, $4 to $2, $7 to $2. Cost fell because the skills took fewer actions.</li>
+<li><strong>Quality (judge scores):</strong> 7.4 to 8, 7.5 to 8.3, 7.5 to 8. None dropped.</li>
+<li><strong>Totals across all six:</strong> 92 min and almost $20 before, 49 min and $8.90 after. That&#x27;s about half the time and half the cost.</li>
+<li><strong>Worked example:</strong> the AIS carousel skill takes a raw input (a tweet, a news story, or just &#x27;make a carousel about this&#x27;). It researches by scraping X and the news, pulls B-roll, and may generate AI images or video. Time, actions and cost all dropped while the output held up. His sample carousel was about Grok bots talking to each other, with an AI-generated image, X images, quotes and benchmarks.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&amp;el=skill-loop&amp;hcategory=youtube-videos&amp;utm_campaign=free-group" target="_blank" rel="noopener" class="detail-link">Skill Loop skill (free, Skool classroom)</a> — the downloadable skill. It sits behind his Skool community, so expect a signup.</li>
+<li><strong>Claude Code</strong> — the agent that runs the skills and the loop.</li>
+<li><strong>AIS carousel skill</strong> — Nate&#x27;s own demo target. It is not linked in the portion of the transcript provided.</li>
+<li><strong>Discovery Call Cheat Sheet</strong> — a sales lead magnet from the sponsor segment. Unrelated to the technique, so skip it.</li>
+<li><strong>No GitHub repo is mentioned.</strong> The transcript cuts off during the carousel walkthrough, so any later tooling or setup steps aren&#x27;t covered here.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The pattern is portable: baseline metrics, waste analysis, edit a copy, blind-judge, loop. You can rebuild it for any skill or agent workflow even if you skip his packaged version, and the savings compound the more skills you run.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=e_7gMyGeM1Q" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/e_7gMyGeM1Q/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Tested Opus 5.6. What You Need to Know.</p>
+            </div>
+            <div class="video-stats">
+                <span>117.0K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Hands-on verdict: Opus 5.6 executes, Opus 5.5 thinks</p><p class="video-why">Nate stress-tests Opus 5.6 on a real build (an Instagram reel made end to end from one /goal prompt) and says which model to use for which job, which saves you from burning usage on the wrong one.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A quick, opinionated field test of Claude Opus 5.6 (and Sonnet 5.6) on the day they dropped, compared head to head against Opus 5.5 and framed against GPT 6.3 Astra.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Benchmarks (15 seconds, he says):</strong> Opus 5.6 beats Astra on basically every chart, but he notes it was run at extra-high effort and Astra&#x27;s effort level is unknown. Anthropic also doesn&#x27;t list benchmarks in the same order or use the same suites for 5.5 vs 5.6 (Terminal Bench vs Frontier Code 2.0), so the 1:1 comparison is shaky.</li>
+<li><strong>Numbers quoted in the generated reel:</strong> about 58% for Opus 5.6 vs 44% for Astra on one coding benchmark. At medium effort, Opus 5.6 beats Opus 5.5 by 56 to 31.</li>
+<li><strong>The main test:</strong> Right after the drop he typed `/goal` and asked Claude to make an Instagram reel about the release. He didn&#x27;t film anything. Claude orchestrated the whole thing on Opus 5.6 at high effort:</li>
+<li>script</li>
+<li>B-roll</li>
+<li>editing</li>
+<li>a HeyGen avatar</li>
+<li>the posting flow</li>
+<li>a thumbnail in his brand style</li>
+<li><strong>What it got wrong:</strong> The reel mixed up the usage perks. There are two separate things: a free limit reset that only works until Dec 24, and 2x usage over the holidays until Jan 3.</li>
+<li><strong>Code-only 3D and physics demos:</strong> He ran about eight 3D scenes and eight websites. The 3D scenes were generated entirely by code, with no AI video, including sound design. Verdicts:</li>
+<li>Physics felt real.</li>
+<li>The jelly scene was great.</li>
+<li>The balloon floating away started to look fake.</li>
+<li>He didn&#x27;t like the sound effects.</li>
+<li><strong>His verdict (5.6):</strong></li>
+<li>Very impressive, but it feels slow.</li>
+<li>It&#x27;s a great executor when you give it a clear goal and a vision.</li>
+<li>It&#x27;s strong at 3D and design, but only if you supply the taste.</li>
+<li><strong>His verdict (5.5):</strong></li>
+<li>A better thought partner, better at strategy, and better at business judgment.</li>
+<li>Better design taste.</li>
+<li>Better copywriting. 5.6&#x27;s copy is concise but reads more AI-generated, even with his writing skills and &quot;AI phrase kill list&quot; applied.</li>
+<li><strong>Safeguards caveat:</strong> Per the reel, asking about risky biology, hacking or encryption topics can make Claude hand you off to an older model.</li>
+<li><strong>Holiday usage perks:</strong> Eligible paid plans get up to 2x usage until Jan 3. Most also get one free limit reset, valid only until Dec 24.</li>
+<li><strong>Transcript note:</strong> The provided transcript cuts off mid-demo, so the website comparisons and his final model-routing recommendations aren&#x27;t covered here.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://higgsfield.ai/ab/hhpjmt" target="_blank" rel="noopener" class="detail-link">Higgsfield (7 free days of Muse 2)</a> — the sponsor link in his description. It&#x27;s an AI creative tool, so treat it as an affiliate link.</li>
+<li><a href="https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-5-6-tested&amp;sl=yt_opus-5-6-tested" target="_blank" rel="noopener" class="detail-link">Free First Client SOP</a> — his lead magnet for starting an AI agency.</li>
+<li>Claude (Opus 5.6 / 5.5, Sonnet 5.6) — the model under test, run through Claude Code with the `/goal` command.</li>
+<li>HeyGen — the AI avatar used in the generated reel.</li>
+<li>No GitHub repos or prompt files are shown or linked in the visible portion. His &quot;AI phrase kill list&quot; and writing skills are mentioned but not shared.</li>
+<li>The reel&#x27;s CTA is &quot;comment stack&quot; to get his model-by-use-case breakdown, which is a lead-gen DM funnel rather than a public resource.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> This is less a tutorial than a model-routing opinion. Use 5.6 for well-specified execution, 3D and code-generated visuals, and use 5.5 for strategy, copy and taste. Time-sensitive: the reset ends Dec 24 and 2x usage ends Jan 3.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=4dgCIiKzS8Q" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/4dgCIiKzS8Q/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Claude Just Revealed How They ACTUALLY Use Opus 5.6</p>
+            </div>
+            <div class="video-stats">
+                <span>209.2K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Prompting Opus 5.6: goals over steps, with proof</p><p class="video-why">Nate turns Anthropic&#x27;s official Opus 5.6 guide into concrete prompting changes, so you stop wasting runs on a model that now verifies more and runs slower.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Nate&#x27;s walkthrough of Anthropic&#x27;s official guide to getting the most out of Opus 5.6, mixed with his own hands-on take versus 5.5. The transcript cuts off partway through, so the later tips (starting with &quot;show it things instead...&quot;) aren&#x27;t covered here.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Don&#x27;t just swap 5.5 for 5.6 and change nothing.</strong> Some tasks will take longer, and you&#x27;ll miss what the new model is good at.</li>
+<li><strong>Where 5.6 wins (per Anthropic):</strong> the biggest jump is visual work: 3D scenes, animations, games. Nate shows a dinosaur scene from the same prompt on both models, and 5.6 looks far more realistic.</li>
+<li><strong>Vision and mouse use:</strong> 5.6 is also much better at vision and computer/mouse control. Nate says this helps because he&#x27;s been doing more browser-use tasks in Claude Code and Codex.</li>
+<li><strong>Bigger handoffs:</strong> Anthropic says to give it larger, more ambitious projects. Nate notes they say this with every release.</li>
+<li><strong>Pricing:</strong> API price is the same as 5.5, so subscription drain should be similar. In practice 5.6 verifies and works more, so it costs more per task. 5.5 came back faster.</li>
+<li><strong>Nate&#x27;s take, good:</strong> with a clear goal clearly stated, 5.6 is a strong executor and operator, better than 5.5 on anything visual.</li>
+<li><strong>Nate&#x27;s take, bad:</strong> 5.5 has better taste and judgment. For vague asks (&quot;design something beautiful&quot;, brainstorming, ideation), stay on 5.5. He doesn&#x27;t like 5.6&#x27;s copywriting. 5.6 also feels slow, so for speed he points to a faster model he calls &quot;Astra 63&quot; (the name is as transcribed, so check it).</li>
+<li><strong>Core prompting rule: give a goal, not steps.</strong></li>
+<li>Bad: &quot;go compress the images.&quot;</li>
+<li>Good: &quot;This page is slow. Find out why, fix the biggest cause, and show me the load times before and after.&quot;</li>
+<li><strong>Why it works:</strong> step-by-step instructions cap the model&#x27;s creativity. It may have a better fix than the one you thought of.</li>
+<li><strong>Make it prove the result:</strong> the key part is &quot;prove it.&quot; Give it an objective check such as a number to hit. For example, load the page, measure, change something, reload and confirm it&#x27;s faster.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=opus-5-6-guide&amp;sl=yt_opus-5-6-guide" target="_blank" rel="noopener" class="detail-link">FREE AI OS Template</a> — Nate&#x27;s free AI OS template, linked in the description</li>
+<li><a href="https://www.skool.com/ai-automation-society-plus/about?el=opus-5-6-guide&amp;hcategory=y" target="_blank" rel="noopener" class="detail-link">AI Automation Society Plus (Skool)</a> — Nate&#x27;s paid community and agency-building content, linked in the description</li>
+<li>Claude Code and Codex — the agentic coding tools he runs 5.6 in, mainly for browser tasks</li>
+<li>Opus 5.5 vs 5.6 — he uses 5.5 for taste and vague briefs, 5.6 for execution with a clear goal</li>
+<li>&quot;Skydive&quot; — a browser-use tool he mentions in passing (name as transcribed; no link given)</li>
+<li>Anthropic&#x27;s official Opus 5.6 prompting guide — the source for the video, but no URL appears in the transcript or description snippet</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The takeaway is a template you can reuse: state the goal, supply a measurable pass condition, and let 5.6 pick the method and verify its own work. Keep 5.5 for fuzzy creative briefs.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=yHx0w2YPVzQ" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/yHx0w2YPVzQ/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">This Voice Agent Can Have Natural Conversations (See Why)</p>
+            </div>
+            <div class="video-stats">
+                <span>28.7K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sponsored demo: Fish Audio&#x27;s full-duplex voice sales agent</p><p class="video-why">It&#x27;s a 60-second sponsored pitch with almost no build detail, so watch it only if you want to know what Fish Audio&#x27;s no-code voice agent builder is.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A sponsored promo for Fish Audio&#x27;s new &quot;Live 3&quot; model and Fish Agent builder. It claims full-duplex voice, meaning the agent listens while it speaks, so interruptions don&#x27;t derail the call.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The problem:</strong> Half-duplex voice agents can&#x27;t listen while talking. When a prospect interrupts or asks a question mid-pitch, the call turns awkward.</li>
+<li><strong>The fix:</strong> Live 3 is full duplex. It can capture interruptions, respond naturally and keep the conversation moving.</li>
+<li><strong>The demo:</strong> A sales call for a product called &quot;Glato&quot;. The prospect says it&#x27;s not a priority. The agent replies &quot;Totally fair. A lot of people say that, but...&quot; and gets cut off by &quot;what does this actually cost?&quot;. It pivots to &quot;most start under $200 a month&quot; and offers to send pricing.</li>
+<li><strong>The build, in the Fish Audio UI, no code:</strong></li>
+<li>Describe what the agent should do.</li>
+<li>Pick a voice.</li>
+<li>Paste in a script and objection handlers.</li>
+<li>Connect a phone number.</li>
+<li>Done. Nate says it took seconds.</li>
+<li><strong>The offer:</strong></li>
+<li>Fish Agent is live with 50% off until Dec 31, 2026.</li>
+<li>$5 free trial credit, no credit card required.</li>
+<li>A real phone number is included with the trial.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://fish.audio/invite/?fpr=nateh" target="_blank" rel="noopener" class="detail-link">Fish Audio (Nate&#x27;s invite link, $5 trial credit)</a> — voice platform with Live 3 and the Fish Agent builder. It&#x27;s an affiliate/sponsor link.</li>
+<li><strong>Not covered:</strong> No repos, no code, no latency or accuracy numbers, no pricing beyond the promo, no integration details (CRM, n8n, etc.).</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> There&#x27;s nothing to replicate here. It&#x27;s a sponsored product intro, and the only evidence for &quot;natural&quot; is a short scripted demo. Treat the full-duplex claim as unverified until you test it with the free credit. Nate&#x27;s own pitch is outbound sales or reselling voice agents as a service.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=xrNpxpGz_os" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/xrNpxpGz_os/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Tested 7 Github Repos the FBI Wishes It Could Ban</p>
+            </div>
+            <div class="video-stats">
+                <span>61.6K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Seven open-source privacy tools for files, drives, and chats</p><p class="video-why">It&#x27;s a quick, no-jargon walkthrough of privacy tools you can set up today (OnionShare and VeraCrypt in the part I could see), and Nate says you can hand each repo link to Claude to be walked through setup.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A listicle of 7 open-source privacy/security GitHub repos, pitched with FBI-proof clickbait. The transcript I had cuts off after repo #2, so only OnionShare and VeraCrypt are covered. Repos 3–7 are not named in the source.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>#1 OnionShare: skip the cloud upload</strong></li>
+<li>Your own computer hosts the file instead of Google Drive, Dropbox, or WeTransfer.</li>
+<li>It generates a long random `.onion` address. The recipient opens it in Tor Browser and downloads straight from your machine.</li>
+<li>Free, and it&#x27;s a desktop app, so there&#x27;s nothing technical to configure.</li>
+<li>Nate&#x27;s use cases: contracts, customer lists, passwords and API keys, and screen recordings of a client&#x27;s process for an automation build. It also works for sharing files with your team.</li>
+<li><strong>Gotcha 1:</strong> Anyone who has the address can download, so don&#x27;t paste it anywhere others can read it.</li>
+<li><strong>Gotcha 2:</strong> Your machine has to stay on and awake until the download finishes. If you close the laptop, the link dies.</li>
+<li><strong>#2 VeraCrypt: encryption with no spare key</strong></li>
+<li><strong>The problem:</strong> Windows BitLocker backs up your recovery key to your Microsoft account. Nate says Microsoft handed the FBI keys to three laptops in a Guam fraud case earlier this year.</li>
+<li><strong>The fix:</strong> VeraCrypt locks a folder, USB drive, or whole drive with a password you pick. There is no escrow copy and not even VeraCrypt can recover it.</li>
+<li><strong>Track record (per Nate):</strong></li>
+<li>In 2008, Brazilian police seized five drives from banker Daniel Dantas, locked with TrueCrypt (VeraCrypt&#x27;s ancestor).</li>
+<li>Brazil&#x27;s experts failed, so the drives went to the FBI.</li>
+<li>The FBI tried for 12 months, gave up, and sent them back.</li>
+<li><strong>Setup flow:</strong></li>
+<li>Download VeraCrypt and create a new encrypted container, which is basically a vault file on your disk.</li>
+<li>Choose its size and set a long, never-reused password.</li>
+<li>To use it, mount it with your password. It shows up as a normal drive, so drag files in and dismount to lock it.</li>
+<li><strong>Use cases:</strong> IP, ID scans, and an external drive of important projects.</li>
+<li><strong>Gotcha:</strong> Forget the password and the data is gone. There is no reset.</li>
+<li><strong>Nate&#x27;s meta-tip:</strong> You don&#x27;t need to be technical. Paste the GitHub link into Claude and have it walk you through setup.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://github.com/onionshare/onionshare" target="_blank" rel="noopener" class="detail-link">OnionShare</a> — send files peer-to-peer over Tor from your own machine</li>
+<li><a href="https://www.torproject.org/download/" target="_blank" rel="noopener" class="detail-link">Tor Browser</a> — what the recipient needs to open OnionShare links</li>
+<li><a href="https://github.com/veracrypt/VeraCrypt" target="_blank" rel="noopener" class="detail-link">VeraCrypt</a> — password-only encrypted containers, folders, and drives, with no key escrow</li>
+<li><a href="https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&amp;utm_medium=organic&amp;utm_content=github-repos-fbi&amp;sl=yt_github-repos-fbi" target="_blank" rel="noopener" class="detail-link">Nate&#x27;s free AI OS template</a> — promo, off-topic for this video</li>
+<li><a href="https://www.skool.com/ai-automation-society-plus/about?el=github-repos-fbi" target="_blank" rel="noopener" class="detail-link">AI Automation Society Plus (Skool)</a> — promo, his paid community</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you send client files, API keys, or screen recordings around, OnionShare and VeraCrypt are free, easy upgrades. This is off-topic for AI trends, though, and the claims are Nate&#x27;s own and unverified. For the other 5 repos, watch the video or check the description.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/ytc/AIdro_k01-_GpvVZW8w4ULtaQaa55ls8aMf2a5dXhIe56pjMvG0=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>NetworkChuck</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>5 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=Uq7dsKzw2zE" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/Uq7dsKzw2zE/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">how to actually land a job</p>
+            </div>
+            <div class="video-stats">
+                <span>32.4K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Ad for NetworkChuck Academy&#x27;s job-search course</p><p class="video-why">You shouldn&#x27;t: it&#x27;s a 2-minute course promo with no home lab and no Chuck-with-AI workflow, and the only AI mention is a throwaway line about job-hunting.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short sales pitch for NetworkChuck Academy&#x27;s &quot;Win the Job Search&quot; course, aimed at people with a fresh CCNA who aren&#x27;t getting callbacks.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The pitch:</strong> a job is a company&#x27;s *bet* on one person to solve a problem. A cert gets you into the pile, but getting picked out of it is a separate skill.</li>
+<li><strong>The proof point:</strong> Anthony Gerone (NetworkChuck CEO, has hired 200+ people) says a remote LinkedIn post drew 100 applicants in 30 minutes.</li>
+<li><strong>The course:</strong> 4-week live program starting <strong>January 4, 2027</strong>, with a daily lesson plus work, and 3 live streams a week.</li>
+<li><strong>The deliverables:</strong> a resume aimed at a target job, a cover letter, a LinkedIn profile, a portfolio of proof-of-skill, and a tracker of real applications.</li>
+<li><strong>The deadline:</strong> registration closes <strong>January 11</strong>.</li>
+<li><strong>The AI angle:</strong> one line. AI makes it harder to stand out in a flooded applicant pool. That&#x27;s all.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://ntck-ac.co/WTJS" target="_blank" rel="noopener" class="detail-link">Win the Job Search (NetworkChuck Academy)</a> — the course being sold</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It doesn&#x27;t. There&#x27;s no home lab, no tooling, and nothing about how Chuck uses AI in his own work, so skip it and wait for a video that shows his setup.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=42oRA9ubKZs" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/42oRA9ubKZs/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">hacking + Christmas</p>
+            </div>
+            <div class="video-stats">
+                <span>40.0K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sponsored TryHackMe Advent of Cyber hacking game</p><p class="video-why">Nothing here about Chuck&#x27;s home lab or AI workflow, so skip it for your focus. It&#x27;s a 60-second TryHackMe ad.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short sponsored plug (#ad) for TryHackMe&#x27;s free Advent of Cyber, a browser-based hacking game with a daily challenge in December.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Day 1 premise: a phishing email promising a &quot;fully paid December off&quot; emptied the town of Wearville, and McGiddy is left alone.</li>
+<li>She regained access to her SOC overnight and saw that someone had logged into the workstation. It could be a townsperson who didn&#x27;t fall for the scam, or a bad actor trying to ruin Christmas.</li>
+<li>You investigate in the browser. A virtual Linux machine logs you in automatically, and you dig through logs to find who accessed it.</li>
+<li>Beginner friendly and free, with a new challenge unlocked each day in December.</li>
+<li>Chuck says there are $200,000 worth of prizes up for grabs.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://tryhackme.com/aocday1" target="_blank" rel="noopener" class="detail-link">Advent of Cyber Day 1</a> — the free entry point named in the description</li>
+<li><a href="https://tryhackme.com" target="_blank" rel="noopener" class="detail-link">TryHackMe</a> — the browser-based cybersecurity training platform behind the event</li>
+</ul>
+<p class="detail-line"><strong>What&#x27;s missing for your focus:</strong></p>
+<ul class="detail-list">
+<li>No home lab footage.</li>
+<li>No AI tooling or workflow.</li>
+<li>No mention of how Chuck runs his own work day.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It doesn&#x27;t. Skip it and wait for a video that shows his lab or his AI setup. Your only reason to watch is if you want a free, low-effort way to practice blue-team log analysis over the holidays.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=mnYWmnK8_Q8" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/mnYWmnK8_Q8/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Google can see your photos.....</p>
+            </div>
+            <div class="video-stats">
+                <span>87.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Ditch Google Photos, self-host Immich instead</p><p class="video-why">It&#x27;s a short teaser for Chuck&#x27;s Immich home-lab build, which runs local AI on hardware you own, but this clip doesn&#x27;t show his work or AI workflow. The full video linked in the description is the real content.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A ~1-minute teaser pitching self-hosted Immich as a replacement for Google Photos. It points to the full tutorial.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The pitch:</strong> Google scans uploaded photos and doesn&#x27;t offer end-to-end encryption. Accounts can be locked over flagged content.</li>
+<li><strong>The example:</strong> A San Francisco father reportedly lost all his Google accounts after uploading a medical photo of his son. Chuck says he still doesn&#x27;t have them back.</li>
+<li><strong>The hardware:</strong> A spare laptop plus an external hard drive is enough.</li>
+<li><strong>The software:</strong> Immich is open source and aims to match Google Photos features. Chuck claims it&#x27;s better.</li>
+<li><strong>The AI angle:</strong> Immich uses local AI, so photo features run on your own box and not in someone else&#x27;s cloud. The teaser gives no model or feature details.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://immich.app" target="_blank" rel="noopener" class="detail-link">Immich</a> — open-source, self-hosted photo and video backup with local AI features</li>
+<li><a href="https://github.com/immich-app/immich" target="_blank" rel="noopener" class="detail-link">Immich on GitHub</a> — source repo and install docs</li>
+<li><a href="https://youtu.be/Z9q4S0Phq_Q" target="_blank" rel="noopener" class="detail-link">Full tutorial video</a> — the actual walkthrough this teaser points to</li>
+</ul>
+<p class="detail-line"><strong>What&#x27;s missing:</strong> There&#x27;s no setup, no hardware specs, and no word on how he uses it day to day. Nothing here covers his AI work workflow. Don&#x27;t expect home-lab detail from this clip.</p>
+<p class="detail-line"><strong>Why it matters for you:</strong> Immich is a low-cost home-lab project that runs AI on your own hardware, which fits the home-lab angle you follow. Skip this teaser and watch the linked full video for the build.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=Qh8CQsbSRro" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/Qh8CQsbSRro/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">obey the 3-2-1 method</p>
+            </div>
+            <div class="video-stats">
+                <span>59.9K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">The 3-2-1 backup rule for family photos</p><p class="video-why">It has nothing on Chuck&#x27;s AI workflow and only a glimpse of his home lab (Immich and a NAS), so skip it unless you want a 30-second backup reminder.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short PSA on the 3-2-1 backup rule, aimed at family photos and videos.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>3</strong> total copies of your data</li>
+<li><strong>2</strong> different media types, such as an external drive plus a NAS, or a NAS plus internal storage</li>
+<li><strong>1</strong> copy offsite: a drive at a friend&#x27;s house, a NAS at your parents&#x27;, or cloud backup</li>
+<li>A single external drive is not a backup strategy</li>
+<li>iCloud and Google Photos don&#x27;t count as your backup. His claim is that they&#x27;re worse, though the short doesn&#x27;t explain why.</li>
+<li>He sends you to his longer Immich video for the practical setup</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://immich.app" target="_blank" rel="noopener" class="detail-link">Immich</a> — self-hosted, open-source Google Photos replacement. It&#x27;s the home-lab piece here. Source: <a href="https://github.com/immich-app/immich" target="_blank" rel="noopener" class="detail-link">github.com/immich-app/immich</a></li>
+<li>A NAS — named as a backup target, but no model or setup is shown</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> There&#x27;s no AI content and no lab tour. The only home-lab signal is that Chuck runs Immich and a NAS for his own photos, and the longer Immich video is the one to watch if you&#x27;re building your own lab.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=kTzxI8d_vQ0" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/kTzxI8d_vQ0/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Give all your photos to AI……</p>
+            </div>
+            <div class="video-stats">
+                <span>65.6K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Self-host Immich as a private, local-AI Google Photos</p><p class="video-why">It&#x27;s a short teaser, not a work-life or AI-productivity video, but it&#x27;s a cheap hint at a home-lab project: run photo AI on a spare laptop instead of Google&#x27;s servers.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A very short teaser (transcript is about 150 words) pitching Immich, a self-hosted Google Photos alternative whose AI runs locally on hardware you own.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Immich runs on a spare machine. Chuck says &quot;something like a spare laptop you have laying around,&quot; so no GPU rig is needed.</li>
+<li>Local AI features he names: face recognition, object detection, and reading text inside photos.</li>
+<li>Those features power search, so you can find old, forgotten photos by what&#x27;s in them.</li>
+<li>Privacy is the selling point. The photos and the models stay on your own box, and he notes Google can see what you upload to Google Photos.</li>
+<li>He calls it &quot;like Google Photos, but better in almost every way.&quot; That&#x27;s his claim and the teaser doesn&#x27;t back it up.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://immich.app" target="_blank" rel="noopener" class="detail-link">Immich</a> — self-hosted photo and video management with local ML search</li>
+<li><a href="https://github.com/immich-app/immich" target="_blank" rel="noopener" class="detail-link">Immich on GitHub</a> — source and install docs</li>
+</ul>
+<p class="detail-line"><strong>What&#x27;s missing:</strong></p>
+<ul class="detail-list">
+<li>No setup steps, hardware specs, or install method. The real walkthrough is in a separate earlier video he points to.</li>
+<li>Nothing about his own home lab, his work life, or using AI for work.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It&#x27;s a low-effort, high-payoff home-lab project that shows local AI doing something useful. It isn&#x27;t a work-productivity upgrade, so skip it unless you want a family-photo server and have a spare machine.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/hypu_gAVvu_zrtDWjVw833AeSwI2OwJSJ5ZSy1QAhgbIPs1qmNnKreOnHMhaU55bBRLMA47E=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Cole Medin</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>2 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=LUknbl8bMIQ" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/LUknbl8bMIQ/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)</p>
+            </div>
+            <div class="video-stats">
+                <span>10.0K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Judge whole agent conversations, not single responses.</p><p class="video-why">Every turn can pass its check while the user still fails to get what they came for, and mx-workflow&#x27;s quality gates mostly check one step at a time, so this is the blind spot to close next.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Cole argues that judging agents one response at a time misses the real failures. He calls the full-conversation view &quot;agent experience&quot; (AX). He shows how to grade it yourself with a Claude Code skill he built, then pitches Conviva (a sponsor) for doing it at scale.</p>
+<p class="detail-line"><strong>The killer stat:</strong></p>
+<ul class="detail-list">
+<li>300 simulated customer conversations with a deliberately rough customer support agent for a fake outdoor gear store (search catalog, add to cart, track orders)</li>
+<li><strong>63</strong> conversations had an LLM-as-judge score of <strong>≥0.8 on every single turn</strong></li>
+<li>Only <strong>8 of those 63</strong> customers actually got what they came for (the agent helped them buy the product before the chat ended)</li>
+<li>In the other 55, the simulated user gave up and bought the item through the store by hand. Every turn graded &quot;good&quot; and the outcome was still a failure.</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Trace everything:</strong> every production conversation goes into LangSmith (his go-to), including tool calls, responses and store actions</li>
+<li><strong>Per-turn evals stay:</strong> LLM-as-judge still scores each response (right tool? good format?). It&#x27;s necessary but not enough.</li>
+<li><strong>Simulated users at volume:</strong> Claude Code plays the customer 300 times with deliberate variety: item in stock or not, knows exactly what they want or is just browsing, etc. It talks to the agent *and* uses the store directly.</li>
+<li><strong>Outcome-level grading:</strong> a Claude Code skill reviews whole conversations and asks whether the user got what they came for</li>
+<li><strong>Failure signals to look for:</strong> user repeats themselves, user corrects the agent, user gives up and does it themselves</li>
+<li><strong>Start small:</strong> sample a handful of production conversations every week and grade the whole experience. He says you&#x27;ll find fixes right away.</li>
+<li><strong>Scale:</strong> for tens of thousands of conversations a week, he shows Conviva (sponsor) and the lessons from how they run it</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.langchain.com/langsmith" target="_blank" rel="noopener" class="detail-link">LangSmith</a>: tracing and evals, Cole&#x27;s default for production agents</li>
+<li><a href="https://langfuse.com" target="_blank" rel="noopener" class="detail-link">Langfuse</a>: open-source tracing and evals, named as the typical per-response eval setup</li>
+<li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" class="detail-link">Claude Code</a>: acts as both the simulated customer and the whole-conversation grader (through his custom skill)</li>
+<li><a href="https://www.conviva.com" target="_blank" rel="noopener" class="detail-link">Conviva</a>: sponsor, agent-experience analytics at enterprise scale</li>
+<li>AX eval skill: Cole&#x27;s Claude Code skill. The transcript doesn&#x27;t give its URL; check the video description or <a href="https://github.com/coleam00" target="_blank" rel="noopener" class="detail-link">github.com/coleam00</a></li>
+<li><a href="https://github.com/coleam00/Archon" target="_blank" rel="noopener" class="detail-link">Archon</a>: Cole&#x27;s harness and orchestration project, for context on how he builds</li>
+</ul>
+<p class="detail-line"><strong>What Cole is doing differently now:</strong></p>
+<ul class="detail-list">
+<li>Moving from &quot;is each step good?&quot; to <strong>&quot;did the person reach their goal?&quot;</strong> as the main metric</li>
+<li>Using <strong>Claude Code as a test user</strong> that runs many varied personas, not just as a coder</li>
+<li>Shipping evals <strong>as a skill</strong>: a reusable, portable procedure rather than platform config</li>
+<li>Deliberately running a <strong>flawed agent</strong> so the failure modes show up</li>
+</ul>
+<p class="detail-line"><strong>How mx-workflow could improve from this (<a href="https://github.com/joshtune/mx-workflow" target="_blank" rel="noopener" class="detail-link">repo</a>):</strong></p>
+<ul class="detail-list">
+<li><strong>Same blind spot:</strong> `/mx:validate`, `/mx:ratchet` and `mx-quality-keeper` work like per-turn LLM judges. Every gate can pass while the user still had to step in and fix things by hand.</li>
+<li><strong>Add an outcome metric:</strong> for `/mx:build` and `/mx:loop`, define success as &quot;shipped with zero manual rework&quot; (PR merged and no hand edits or reverts afterward), not &quot;all checks green&quot;</li>
+<li><strong>New `/mx:session-audit` skill:</strong> each week, sample Claude Code session transcripts (`~/.claude/projects/*/*.jsonl`) and grade whole sessions. Flag cases where the user repeated an instruction, corrected the agent (&quot;no, I meant…&quot;), or edited files themselves after the agent stopped.</li>
+<li><strong>Simulated-user harness for the skills:</strong> have Claude act as varied users (vague PRD, tightly specified ticket, request that changes mid-build) driving `/mx:build` and `/mx:prd` end to end, then grade the outcome rather than each step</li>
+<li><strong>Feed it back:</strong> turn the patterns you find into skill or CLAUDE.md changes, like Cole&#x27;s weekly loop</li>
+<li><strong>Package it as a skill</strong> so it ships with the plugin and runs on any project that installs mx-workflow</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> mx-workflow already has strong per-step gates. Grading whole sessions on outcome is the missing layer, and it&#x27;s the clearest step up for your Claude agent skills.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=y8nmX6CG4CM" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/y8nmX6CG4CM/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">What It Actually Takes to Succeed With AI in 2027 (Get Ready Now)</p>
+            </div>
+            <div class="video-stats">
+                <span>16.5K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Four 2027 AI bets, starting with software factories</p><p class="video-why">Cole&#x27;s core argument is that your job is now engineering the harness around the coding agents, not the codebase. That is the same bet mx-workflow already makes, so this is a gut-check on where to push it next.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A thought-leadership video with four predictions for AI in 2027 and the skills worth learning for each. The transcript cuts off partway through bet #1, so bets 2-4 below come only from the description.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The framing:</strong> a Hacker News thread asked &quot;is learning now a waste of time?&quot; Cole says skill obsolescence is exaggerated but real, so pick skills that compound across model generations.</li>
+<li><strong>The evidence:</strong> METR measures the task length agents can finish, in human-hours. The best models are now at ~40 human-hours of work, and that number doubles roughly every 3.5 months. Cole says to take the 40 hours with a grain of salt (low-hanging-fruit tasks skew it), but the doubling rate is the real signal.</li>
+<li><strong>Caveat on that evidence:</strong> a long task only works with a big harness. Guidance, environment, and tools are what let an agent run for that long.</li>
+<li><strong>Bet #1: software factories become the norm.</strong> A factory is the harness around your coding agents. It gives them tools, environment, and guidance to split work, plan, build, and review like you would, and it only surfaces the important decisions. He calls this human-on-the-loop, as opposed to in-the-loop.</li>
+<li><strong>The mindset shift:</strong> you stop engineering the codebase directly. You engineer and keep improving the factory, because the agents write the code now.</li>
+<li><strong>Proof points he cites:</strong></li>
+<li>Satya Nadella said a Microsoft team is &quot;building the software factory to build the product,&quot; not the product directly.</li>
+<li>Anthropic went from ~2,500 merged changes a day in May to 30,000+ in September. Git couldn&#x27;t keep up, so they built their own version control.</li>
+<li>Uber published &quot;Running the Software Factory Efficiently at Uber Scale.&quot;</li>
+<li><strong>The catch:</strong> a Harvard study of 655 companies found agents boost commits and PRs, but finished work grows much less. <strong>Review becomes the bottleneck.</strong> He was mid-point on this when the transcript ends.</li>
+<li><strong>Remaining bets (description only, no detail in the transcript):</strong> one orchestrator agent you work through all day, and agents that drive your entire computer. The fourth is cut off in the snippet.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://metr.org" target="_blank" rel="noopener" class="detail-link">METR</a> — the research institute (&quot;Meter&quot; in the transcript) behind the task-horizon / doubling-time measurements</li>
+<li><a href="https://github.com/coleam00/Archon" target="_blank" rel="noopener" class="detail-link">Archon</a> — Cole&#x27;s open-source agent orchestration / harness engineering tool. It is not named in this transcript; it comes from the channel profile and is the closest thing he ships to a software factory.</li>
+<li><a href="https://github.com/joshtune/mx-workflow" target="_blank" rel="noopener" class="detail-link">mx-workflow</a> — your project, the comparison target</li>
+<li>Uber&#x27;s factory post, the Harvard 655-company study, and the Nadella quote were cited without URLs, so I haven&#x27;t linked them.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong></p>
+<ul class="detail-list">
+<li><strong>Review is the bottleneck, so invest in the review layer.</strong> mx-workflow already has `/mx:review`, `/mx:reject`, `/mx:second-look`, and `/mx:ratchet`. Make them run automatically inside the pipeline, and have them escalate only the decisions that need a human. That is Cole&#x27;s human-on-the-loop.</li>
+<li><strong>Sharpen the factory shape.</strong> `/mx:build` and the agent-team build already go PRD → plan → build → QA. Check that each stage can run in parallel and unattended, with failures routed back to the owning agent. `mx-quality-keeper` is already that pattern.</li>
+<li><strong>Treat the harness as the product.</strong> Give mx-workflow its own improvement loop, such as feeding review rejections back into rules and CLAUDE.md. That is the &quot;continually improve the harness&quot; point.</li>
+<li><strong>Look at Archon next.</strong> Compare how it orchestrates and persists workflows against your commands. This video doesn&#x27;t show its internals, so the repo is where you&#x27;ll find the actual patterns.</li>
+<li><strong>Caveat:</strong> this is a prediction video, not a how-to. There&#x27;s no demo and no concrete skill or config to copy yet. Wait for the full video or his follow-ups on the orchestrator-agent bet.</li>
+</ul></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/K4uqeMvQ1FrKn6nEXuBoU9EW3OapL0dD12rgr7Q2-bR8gwQVUcLoNN6hGYH6t6c3NCa7pc4yYQ=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Chris Koerner on The Koerner Office Podcast</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>4 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=f7C91HHCaWg" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/f7C91HHCaWg/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Local Shops Pay Him to Be on This Map ($15K/Month)</p>
+            </div>
+            <div class="video-stats">
+                <span>19.4K</span>
+                
+            </div>
+        </a>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=yPnUcqFAdqQ" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/yPnUcqFAdqQ/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">$15K/Month Selling Ads on Cartoon Maps</p>
+            </div>
+            <div class="video-stats">
+                <span>10.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sell $500 ads on illustrated town maps</p><p class="video-why">It&#x27;s a zero-startup-cost side hustle where local businesses prepay you, and the transcript puts a $60K-per-town ceiling on it.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A cartoon-map ad business. You make an illustrated map of a small town and sell ad spots on it to local shops. Tyler, an ex-disaster-zone mapmaker, runs it.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The product:</strong> A cartoon map of one town, with local businesses advertised on it.</li>
+<li><strong>The price:</strong> About $500 per ad.</li>
+<li><strong>The close rate:</strong> Roughly 120 businesses per town say yes, which is about $60,000 per town.</li>
+<li><strong>The time:</strong> About 2 months of work per town.</li>
+<li><strong>The cash flow:</strong> Shops pay upfront, before anything is printed. Revenue lands before costs do.</li>
+<li><strong>The startup cost:</strong> Zero. Tyler says they&#x27;ve &quot;incurred zero costs yet,&quot; and Chris agrees you can start with no money.</li>
+<li><strong>The design work:</strong> You either do it yourself or hire a designer. Chris says &quot;it&#x27;s a cartoon map,&quot; so it&#x27;s not hard.</li>
+<li><strong>The AI angle:</strong> Tyler&#x27;s team uses Claude, ChatGPT and Gemini to create some of the ads.</li>
+<li><strong>The numbers:</strong> Tyler is at $250-300K gross for 2026, which Chris pegs at $150-200K profit. Chris says 3-5 maps a year works as a one-person business, and you could make ~$50K in 2-3 months.</li>
+<li><strong>Not in this excerpt:</strong> The transcript is only the teaser intro. The one-sentence door-opener Tyler uses on shops is promised but not included. The full pitch script, printing details, and how he picks towns need the full episode.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://claude.ai" target="_blank" rel="noopener" class="detail-link">Claude</a> — used to help create the ads</li>
+<li><a href="https://chatgpt.com" target="_blank" rel="noopener" class="detail-link">ChatGPT</a> — same</li>
+<li><a href="https://gemini.google.com" target="_blank" rel="noopener" class="detail-link">Gemini</a> — same</li>
+<li>No dedicated map or design software is named in the excerpt.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It&#x27;s a side hustle you can start with no cash, because customers fund the print run. If you can design a map (or pay someone to) and cold-pitch local shops, even 3-4 towns a year is real money.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=P-oOdsqH1zA" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/P-oOdsqH1zA/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">He Makes $4K/Day With a Simple Strategy Anyone Can Copy</p>
+            </div>
+            <div class="video-stats">
+                <span>58.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sell to rich people: a one-zip-code side hustle playbook</p><p class="video-why">If you want a side hustle with a concrete playbook, this one covers the exact marketing tactics (yard signs, zip-code targeting, five touch points) and a first-30-days plan from a guy who started with a Reddit post and his 401k.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A case-study interview with &quot;Steve&quot;, who built a high-ticket service business by marketing to one wealthy zip code, with the tagline &quot;sell to rich people&quot;.</p>
+<p class="detail-line"><strong>Heads up:</strong> The transcript we have is only the cold open and the intro. The tactics below are what the intro promises, not what the interview teaches. The business type isn&#x27;t named in the excerpt.</p>
+<p class="detail-line"><strong>How it works (from the intro):</strong></p>
+<ul class="detail-list">
+<li><strong>Origin:</strong> Steve started off a Reddit post, funded with his 401k. His first customer paid $1,200 at a bar.</li>
+<li><strong>Results:</strong> He made $1.17M last year. He&#x27;s on track for $400K profit this year. The title claims about $4K/day.</li>
+<li><strong>Targeting:</strong> He spends marketing money in only one rich zip code.</li>
+<li><strong>Cheap lead gen:</strong> A $5 yard sign goes in rich people&#x27;s front yards *without asking them first*.</li>
+<li><strong>Finding the zip codes:</strong> A government website that surfaces wealthy zip codes. It&#x27;s unnamed in the excerpt, so watch for it.</li>
+<li><strong>Sales model:</strong> Be in the right place at the right time and sell a ~$15,000 job. A Reddit commenter he cites says they make $200K a season in Atlanta with no high school diploma.</li>
+<li><strong>Promised frameworks:</strong> Five touch points, plus a first-30-days plan.</li>
+<li><strong>Mindset:</strong> He was depressed and morbidly obese before starting. His advice is to take radical action even if it isn&#x27;t the thing you&#x27;ll do forever.</li>
+<li><strong>Closing question:</strong> An &quot;ever so important question&quot; to ask yourself before you start. It isn&#x27;t revealed in the excerpt.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>No URLs are given in the available transcript.</li>
+<li>Reddit is where the idea and first customers came from. Steve credits a Reddit post with kicking off the business.</li>
+<li>A government website for finding wealthy zip codes is promised mid-video. Likely candidates are Census/IRS income-by-zip data, but that&#x27;s a guess until you watch it.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It&#x27;s a copyable side-hustle template: pick one affluent zip code, saturate it with cheap physical marketing, and sell high-ticket jobs. Watch for the five touch points and the 30-day plan.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=RYSh8RuyBrg" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/RYSh8RuyBrg/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">He Makes $4K/Day With a Simple Strategy Anyone Can Copy</p>
+            </div>
+            <div class="video-stats">
+                <span>40.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sell to rich people: a one-zip-code side hustle playbook</p><p class="video-why">If you want a side hustle with a concrete playbook, this one covers the exact marketing tactics (yard signs, zip-code targeting, five touch points) and a first-30-days plan from a guy who started with a Reddit post and his 401k.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A case-study interview with &quot;Steve&quot;, who built a high-ticket service business by marketing to one wealthy zip code, with the tagline &quot;sell to rich people&quot;.</p>
+<p class="detail-line"><strong>Heads up:</strong> The transcript we have is only the cold open and the intro. The tactics below are what the intro promises, not what the interview teaches. The business type isn&#x27;t named in the excerpt.</p>
+<p class="detail-line"><strong>How it works (from the intro):</strong></p>
+<ul class="detail-list">
+<li><strong>Origin:</strong> Steve started off a Reddit post, funded with his 401k. His first customer paid $1,200 at a bar.</li>
+<li><strong>Results:</strong> He made $1.17M last year. He&#x27;s on track for $400K profit this year. The title claims about $4K/day.</li>
+<li><strong>Targeting:</strong> He spends marketing money in only one rich zip code.</li>
+<li><strong>Cheap lead gen:</strong> A $5 yard sign goes in rich people&#x27;s front yards *without asking them first*.</li>
+<li><strong>Finding the zip codes:</strong> A government website that surfaces wealthy zip codes. It&#x27;s unnamed in the excerpt, so watch for it.</li>
+<li><strong>Sales model:</strong> Be in the right place at the right time and sell a ~$15,000 job. A Reddit commenter he cites says they make $200K a season in Atlanta with no high school diploma.</li>
+<li><strong>Promised frameworks:</strong> Five touch points, plus a first-30-days plan.</li>
+<li><strong>Mindset:</strong> He was depressed and morbidly obese before starting. His advice is to take radical action even if it isn&#x27;t the thing you&#x27;ll do forever.</li>
+<li><strong>Closing question:</strong> An &quot;ever so important question&quot; to ask yourself before you start. It isn&#x27;t revealed in the excerpt.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>No URLs are given in the available transcript.</li>
+<li>Reddit is where the idea and first customers came from. Steve credits a Reddit post with kicking off the business.</li>
+<li>A government website for finding wealthy zip codes is promised mid-video. Likely candidates are Census/IRS income-by-zip data, but that&#x27;s a guess until you watch it.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It&#x27;s a copyable side-hustle template: pick one affluent zip code, saturate it with cheap physical marketing, and sell high-ticket jobs. Watch for the five touch points and the 30-day plan.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/yFw8DI2FmldbPj4_RJy15oPzxI7oos16H2LLJ62Ow9EtdjwXpSgFbhrFLq5VcBWvTUWTf-ac=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Codie Sanchez</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>4 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=ldaqDgj07Gg" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/ldaqDgj07Gg/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">What Is The Craziest Reason You Have Let Someone Go?</p>
+            </div>
+            <div class="video-stats">
+                <span>11.7K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Codie fires a videographer over ideological gatekeeping.</p><p class="video-why">Skip it for tactics, but it&#x27;s a 30-second lesson in the hiring standard that protects your side hustle: contractors who veto your product on ideology cost you more than they save.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short clip where Codie shares her craziest firing: a videographer who refused to film a podcast guest (Joe Lonsdale) over politics.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The trigger:</strong> The videographer refused to film Joe Lonsdale, a capitalist who builds weapons for the Department of Defense, because he thought Lonsdale shouldn&#x27;t be on the podcast.</li>
+<li><strong>The pushback:</strong> Codie pointed out the show hosts the full spectrum, from extreme conservatives to extreme liberals, and tells all sides.</li>
+<li><strong>The dealbreaker:</strong> He argued communism beats capitalism and that you should never platform someone you disagree with.</li>
+<li><strong>The outcome:</strong> They parted ways, because his stance conflicted with the show&#x27;s core editorial principle.</li>
+</ul>
+<p class="detail-line"><strong>The instructional secret:</strong></p>
+<ul class="detail-list">
+<li><strong>Hire for alignment with the mission, not just skill.</strong> A great videographer who vetoes your content is a liability.</li>
+<li><strong>Define your non-negotiables before you hire.</strong> Codie&#x27;s is open platforming. If a contractor can&#x27;t deliver your product as designed, the relationship is over.</li>
+<li><strong>Give one clear explanation, then decide.</strong> She stated the show&#x27;s policy once and made the call when he didn&#x27;t budge. She didn&#x27;t drag it out.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>None mentioned in the video.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> In a side hustle every contractor touches your product, so one who won&#x27;t deliver your core offering can&#x27;t be fixed with coaching. Write down your non-negotiables, tell people up front, and cut fast when they break them.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=ccQQoUnWYCI" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/ccQQoUnWYCI/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Why Is Private Equity So Good At Making Money? (Steal Their Strategy)</p>
+            </div>
+            <div class="video-stats">
+                <span>42.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Private equity&#x27;s six-move playbook, Main Street edition</p><p class="video-why">The secret is that PE barely uses its own money, and the playbook starts with raising capital before you need it, which is the cheapest way to turn a side hustle into something that scales.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A case-study-led pitch that PE&#x27;s returns come from a repeatable six-move playbook, and that each move has a Main Street version a small operator can run.</p>
+<p class="detail-line"><strong>The instructional secret:</strong></p>
+<ul class="detail-list">
+<li><strong>Other people&#x27;s money is move one.</strong> PE firms barely use their own cash. They raise from limited partners (pensions, endowments, family offices) and deploy it.</li>
+<li><strong>Line up the war chest before you need it.</strong> Capital on hand is what lets you make a move when a deal appears.</li>
+<li><strong>Capital is a job, not a side task.</strong> Carlyle&#x27;s David Rubenstein reportedly spends about 250 days a year raising it.</li>
+<li><strong>The investor pitch is simple:</strong> hand over money, lock it up 5 to 7 years, get 2x to 3x back. Codie says she sat on the fundraising side of that table.</li>
+</ul>
+<p class="detail-line"><strong>The case study (Frank Gay plumbing to Apex):</strong></p>
+<ul class="detail-list">
+<li>1976: one-man plumbing shop in Orlando.</li>
+<li>1996 adds HVAC, 2002 a second location, 2010 electrical.</li>
+<li>By 2019 it had 175 employees, 140 trucks and about $40M a year in revenue.</li>
+<li>2019: Alpine bought it and brought only a new CEO plus the playbook.</li>
+<li>Claimed result: 5x growth in 15 months, versus 50 years of organic growth.</li>
+<li>Today (as stated): Apex runs 75 local brands, 150 locations in 46 states, 13,000+ employees and about $3B in revenue, roughly 75x the original.</li>
+</ul>
+<p class="detail-line"><strong>Scale stats cited:</strong></p>
+<ul class="detail-list">
+<li>KKR closed a $23B North America buyout fund, the largest ever.</li>
+<li>Pensions committed over $100B to PE in 2025, including $20B from CalPERS.</li>
+</ul>
+<p class="detail-line"><strong>Gaps in what I could see:</strong></p>
+<ul class="detail-list">
+<li>The transcript cuts off during move one. The other five moves are promised but not shown, so I won&#x27;t guess them.</li>
+<li>The 5x-in-15-months and 75x figures are Codie&#x27;s claims, not independently verified.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://bizee.com/codie?utm_source=codie-sanchez&amp;utm_medium=organic&amp;utm_campaign=yt_dec_2026_2" target="_blank" rel="noopener" class="detail-link">Bizee boring business scorecard</a> — sponsor lead magnet for scoring boring businesses</li>
+<li><a href="https://contrarianthinking.biz/pe" target="_blank" rel="noopener" class="detail-link">Contrarian Thinking advisory (PE)</a> — her team&#x27;s funnel for the operating system behind these moves</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you run a side hustle, the lesson is to stop treating capital as the thing you wait to have. PE&#x27;s edge is arranging the money first, then acquiring or scaling with a repeatable system. Watch for moves 2 through 6 for the operational part.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=F80jtyujoyU" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/F80jtyujoyU/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How To Make More Money Than You Deserve In 2027</p>
+            </div>
+            <div class="video-stats">
+                <span>24.8K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Six-question annual audit to find and fix your money leaks</p><p class="video-why">The instructional secret is to subtract before you add: audit what earned, what drained, and what to quit, then price your freedom and pick one thing to own, which is the order a side hustle needs.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A six-question year-end self-audit that replaces vague resolutions with a money-and-time ledger, ending in one concrete ownership target.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>1. What actually made you money?</strong> Cash in the bank, not busyness. Find the one or two activities that produced revenue and protect them.</li>
+<li><strong>2. What cost you the most?</strong> Count dollars, but also energy, time, a relationship, a bad hire or a big problem.</li>
+<li><strong>3. What took the most time for the least return?</strong> Her example: 2 hours a day in meetings is about 30 full days a year, so a month of your life goes to &quot;this could&#x27;ve been an email.&quot;</li>
+<li><strong>4. What do you need to quit in 2027?</strong> The most expensive habit is saying yes when you shouldn&#x27;t have.</li>
+<li><strong>5. What&#x27;s your freedom number?</strong> Monthly spend × 12 = the annual income you need to never work for someone else again.</li>
+<li><strong>6. What will you own by Dec 31, 2027?</strong> A business, an extra income stream, or at minimum a raise, more responsibility or a bigger team. Name the specific thing.</li>
+<li>The transcript cuts off mid-sentence on the closing point. It sets up the contrast that most people set goals, but the payoff is in acting on them.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>None mentioned in the transcript. This is a pen-and-paper exercise.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> A side hustle usually dies from overcommitment, not a lack of ideas. Questions 2-4 free up the hours, and question 5 sets the revenue target your side hustle has to hit. Question 6 gives you a finish line you can&#x27;t wriggle out of.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=kq7oBP1pVMs" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/kq7oBP1pVMs/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Calculate Your Dream Salary Sales Numbers</p>
+            </div>
+            <div class="video-stats">
+                <span>40.7K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Reverse-engineer monthly sales from your target salary</p><p class="video-why">The secret is to work backward from the paycheck you want to the number of sales you need each month, so your side hustle gets a concrete target and not just a vague wish to make more.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A 5-step back-of-napkin formula that turns a personal income goal into a monthly sales quota.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Step 1: Gross up for tax.</strong> Take your desired annual take-home and divide by (1 − effective tax rate). This is what the business must pay out to you.</li>
+<li><strong>Step 2: Gross up for owner pay share.</strong> Divide by the % of profit you plan to pay yourself. This gives the annual profit the business needs. If you take 50% and reinvest the rest, you need twice the payout in profit.</li>
+<li><strong>Step 3: Gross up for margin.</strong> Divide by your profit margin before owner pay. This gives your target annual revenue.</li>
+<li><strong>Step 4: Convert to orders.</strong> Divide revenue by (average order value × 12). The result is the sales you need every month.</li>
+<li><strong>Worked example (my numbers, not hers):</strong> $100k take-home, 25% tax → $133k. Pay yourself 50% of profit → $267k profit. 20% margin → $1.33M revenue. $500 average order value → about 222 sales a month.</li>
+<li><strong>The hidden insight:</strong> Each step multiplies the target. Taxes, reinvestment and margin turn a $100k dream into a $1M+ revenue business. That is why side hustles feel stuck.</li>
+<li><strong>Levers you can pull:</strong> Raise AOV, raise margin, or pay yourself a bigger share of profit. Each one cuts the monthly sales you need.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://contrarianthinking.biz/dsc" target="_blank" rel="noopener" class="detail-link">Dream Salary Calculator</a> — runs the formula for you. She says to comment &quot;dream&quot; on the video and she&#x27;ll send it.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Before you launch or scale a side hustle, plug in your target income. If the monthly sales number looks impossible, fix price, margin or payout split before you spend months grinding.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/xMADx5czTPcIhTmWROpNFrnAFB_S98l_8tq2Fwe2_t2b-hACm1xN8UWyilipkkoehvBAIzW_kBA=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>A Life Engineered</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>2 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=RhGbvprFzGw" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/RhGbvprFzGw/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Why Quiet Engineers Stay INVISIBLE (And How to Fix It)</p>
+            </div>
+            <div class="video-stats">
+                <span>18.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Quiet engineers get ignored. Ask for real feedback.</p><p class="video-why">If your boss says &quot;just keep doing what you&#x27;re doing,&quot; this gives you the script to turn that dead-end line into a promotion conversation.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> An interview with David Markley (host: Steve) on why quiet engineers become invisible to leadership and how to get specific, career-moving feedback from your manager.</p>
+<p class="detail-line"><strong>The message to engineers:</strong></p>
+<ul class="detail-list">
+<li>Your work will not speak for itself. Quiet and unseen is how you end up on a PIP.</li>
+<li>If you say nothing in meetings, people assume you don&#x27;t care, have nothing to add, or add no value. The real risk isn&#x27;t being bad, it&#x27;s being invisible.</li>
+<li>&quot;You&#x27;re doing great, keep doing what you&#x27;re doing&quot; is lazy leadership. It is not feedback, and it will not get you promoted.</li>
+<li>Most managers will happily stop there. If you walk away satisfied, you&#x27;ve told them their job is done.</li>
+</ul>
+<p class="detail-line"><strong>What to prepare for:</strong></p>
+<ul class="detail-list">
+<li>You will hear &quot;keep doing what you&#x27;re doing&quot; at some point. Plan your follow-up before it happens.</li>
+<li>Cold &quot;how am I doing?&quot; questions in a 1:1 or annual review ambush your manager. Fight-or-flight kicks in and you get a vague &quot;we&#x27;re cool.&quot;</li>
+<li>Pushback like &quot;don&#x27;t worry about levels, the titles will come.&quot; The video was heading into this when the transcript cut off. Expect to have to establish that you are performing well before asking about level.</li>
+<li>Loud leaders talking over you. The video teases this, but the available transcript doesn&#x27;t cover the answer.</li>
+</ul>
+<p class="detail-line"><strong>How to do it (instructional):</strong></p>
+<ul class="detail-list">
+<li><strong>Never accept the non-answer.</strong> Immediately ask: &quot;What am I doing that you see as exceptional?&quot; Ask for specifics.</li>
+<li><strong>Pre-brief your manager.</strong> Before the 1:1, say you want to talk about career progression. Give them time to think instead of cornering them.</li>
+<li><strong>Bring your own material.</strong> Show up with things you think you did well and areas you think you could improve. You&#x27;re doing half their thinking for them.</li>
+<li><strong>Ask level-aware questions:</strong> &quot;What would I need to do to get to the next level?&quot; and &quot;How am I doing in [specific area]?&quot;</li>
+<li><strong>Use a real project as the hook.</strong> Pick something you shipped and ask, &quot;What went wrong in it?&quot; Concrete work gets concrete answers.</li>
+<li><strong>Speak in meetings.</strong> Some visible communication is the minimum bar. Silence reads as disengagement.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://linear.app/ale" target="_blank" rel="noopener" class="detail-link">Linear</a> — sponsor offer: 6 months free of Linear Business (3 seats). Ad, not content.</li>
+<li><a href="https://go.alifeengineered.com/?video=RhGbvprFzGw" target="_blank" rel="noopener" class="detail-link">Steve&#x27;s coaching program</a> — paid 1:1 coaching pitched as a promotion within a year. Treat the &quot;guaranteed&quot; claim with skepticism.</li>
+</ul>
+<p class="detail-line"><strong>Caveat:</strong> The transcript is truncated, so the loud-leader segment and the rest of the &quot;focus on doing a good job&quot; pushback answer aren&#x27;t covered here. Watch the full video for those.</p>
+<p class="detail-line"><strong>Why it matters for you:</strong> Visibility is a skill, and the cheapest version is a pre-briefed 1:1 where you demand specifics instead of accepting praise.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=uIeckDJAAR4" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/uIeckDJAAR4/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How to politely stop people from interrupting you at work</p>
+            </div>
+            <div class="video-stats">
+                <span>5.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Stop loud people steamrolling you in meetings</p><p class="video-why">Short, practical tactic for when a loud voice bulldozes your idea, plus what to do about it once you&#x27;re the senior person in the room.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short clip (mostly a Q&amp;A answer) on handling loud colleagues or leaders who talk over you, from both the interrupted person&#x27;s side and the leader&#x27;s side.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The message:</strong> Getting steamrolled is a context problem, and the fix is polite, visible pushback. You don&#x27;t have to go to war.</li>
+<li><strong>Tactic 1, the finger:</strong> Hold up one finger for a moment to signal &quot;let me finish.&quot; It&#x27;s low-drama, and he says it works surprisingly well.</li>
+<li><strong>Pick your own move:</strong> The specific gesture matters less than having a polite interrupt you&#x27;re comfortable using. Find one that fits your style.</li>
+<li><strong>Tactic 2, if you&#x27;re the senior person:</strong> When someone starts steamrolling a teammate, cut in with something like &quot;just a minute, I&#x27;d like to hear what they were going to say.&quot;</li>
+<li><strong>Why leaders should do it:</strong> He says it &quot;pays dividends.&quot; It gives airspace to quieter people and stops one person from sucking the oxygen out of the room.</li>
+</ul>
+<p class="detail-line"><strong>What to prepare for:</strong></p>
+<ul class="detail-list">
+<li>Expect at least one loud person in every meeting, and some of them will be your boss or a senior engineer.</li>
+<li>Pick your polite interrupt now and rehearse it, because improvising it mid-steamroll is harder.</li>
+<li>As you get more senior, protecting quieter teammates&#x27; airspace becomes part of the job.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://linear.app/ale" target="_blank" rel="noopener" class="detail-link">Linear</a> — issue tracker, and the video&#x27;s sponsor. It&#x27;s not part of the advice.</li>
+</ul>
+<p class="detail-line"><strong>Caveats:</strong></p>
+<ul class="detail-list">
+<li>The transcript is only about a minute of advice. There are no scripts, no escalation path for a repeat offender, and nothing on how to handle a loud boss who ignores the gesture.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It gives you one concrete move to try in your next meeting, and a reminder that once you&#x27;re the senior voice, making room for others is your responsibility.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/zm4iOyMJvuuW5Yl52kNTkAq9BcKzuPYP0iqWpNRose4jx4KsXvKrGlRwz6PeSod06luOskFo=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Alex Ziskind</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>2 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=i3x7ErmNEBU" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/i3x7ErmNEBU/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Asked AI to Make Itself Run Twice as Fast</p>
+            </div>
+            <div class="video-stats">
+                <span>96.6K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">AI agent writes GPU code to beat llama.cpp on AMD</p><p class="video-why">Skip it unless you want the test rig: an AMD Strix Halo box plus a Radeon R9700 workstation GPU, and the video gives no prices or Mac mini comparison.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Alex tells an AI agent to beat llama.cpp by 2x on AMD hardware by writing custom GPU code inside tinygrad.</p>
+<p class="detail-line"><strong>Machines used (your actual question):</strong></p>
+<ul class="detail-list">
+<li><strong>AMD Strix Halo box</strong> — the main test machine. Measured memory bandwidth is <strong>243 GB/s</strong>.</li>
+<li><strong>AMD Radeon R9700</strong> — a workstation GPU, also tested.</li>
+<li><strong>Mac:</strong> he opens with a callback to the last video, where he plugged an Nvidia GPU into a Mac via tinygrad. No Mac mini is benchmarked in this section.</li>
+<li><strong>Prices:</strong> none are given in the transcript. The Amazon gear links in the description are cut off, so check them there.</li>
+<li><strong>Mac mini comparison (my read, not from the video):</strong> token generation is limited by memory bandwidth. The Strix Halo&#x27;s 243 GB/s is roughly Mac mini M4 Pro territory (about 273 GB/s spec). It is well above the base M4 mini (about 120 GB/s). Check current prices on both before you buy.</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Prompt reading (prefill) and token writing (decode) are two separate speeds, and he measures both.</li>
+<li>Models are squeezed to about 4-bit. A 56 GB model becomes about 14 GB, which is faster but slightly less exact.</li>
+<li>Each generated token reads the whole model file from memory, so memory bandwidth sets the top speed.</li>
+<li><strong>Stock tinygrad on Strix Halo:</strong> prompt reading under 1/5 of llama.cpp speed, and writing down to about 1/3 on three of four models.</li>
+<li><strong>Agent-written GPU code for that exact chip:</strong> beat llama.cpp on all four models. Prompt reading was 1.3-1.5x faster.</li>
+<li><strong>Token generation hit a wall:</strong> about the same as llama.cpp at best. On the 27B model the custom code read 214 GB/s, which is 88% of the 243 GB/s the memory can deliver, and llama.cpp is just as close to that limit.</li>
+<li><strong>Conclusion:</strong> better GPU code alone can&#x27;t give 2x on this machine. The transcript cuts off as he teases a different engine that writes faster on the same box.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://github.com/tinygrad/tinygrad" target="_blank" rel="noopener" class="detail-link">tinygrad</a> — small ML framework he had the agent extend with custom AMD GPU code</li>
+<li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener" class="detail-link">llama.cpp</a> — the baseline engine, which runs on Nvidia, AMD, Apple, Intel and CPU</li>
+<li><a href="http://chatllm.abacus.ai/ltf" target="_blank" rel="noopener" class="detail-link">ChatLLM by Abacus AI</a> — sponsor, a multi-model chat and agent subscription from $10/month</li>
+<li><a href="http://deepagent.abacus.ai/ltf" target="_blank" rel="noopener" class="detail-link">Abacus AI DeepAgent</a> — sponsor, agent product</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Treat the Strix Halo box as a roughly Mac-mini-Pro-class machine for local LLM speed, since both are bandwidth-limited. This video has no price or Mac mini numbers, so look for those elsewhere.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=T-I-0FJLRnE" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/T-I-0FJLRnE/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Ordered Another $23000 M5 Ultra Just to Be Sure</p>
+            </div>
+            <div class="video-stats">
+                <span>241.6K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">One 512GB M5 Ultra vs. two 256GB: tie</p><p class="video-why">If you want a $23K local-AI box, one 512GB M5 Ultra Mac Studio generates tokens as fast as two clustered 256GB Studios at the same price, so the cluster buys you nothing for single-user use.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A head-to-head of two ~$23K local-LLM setups built on Apple M5 Ultra Mac Studios, both running Apple&#x27;s MLX engine.</p>
+<p class="detail-line"><strong>The machines &amp; cost:</strong></p>
+<ul class="detail-list">
+<li><strong>Setup A:</strong> 1× M5 Ultra Mac Studio with 512GB unified memory. About <strong>$23,000</strong> as configured (Alex says he rounded down).</li>
+<li><strong>Setup B:</strong> 2× M5 Ultra Mac Studios with 256GB each, about <strong>$11–12K each</strong>, so about <strong>$23,000 total</strong>. They&#x27;re linked by one Thunderbolt 5 cable ($30–50) running RDMA (remote direct memory access), so each Mac writes straight into the other&#x27;s memory.</li>
+<li><strong>Same chip everywhere:</strong> top-bin M5 Ultra with a 36-core CPU and an 80-core GPU.</li>
+<li><strong>Mac mini comparison:</strong> none. The transcript never mentions or prices a Mac mini. At $11–12K per 256GB box, this is a much more expensive class of machine.</li>
+</ul>
+<p class="detail-line"><strong>Benchmarks (tokens/sec, 512 single vs. 2×256 pair):</strong></p>
+<ul class="detail-list">
+<li>GLM 5.3 Flash 4-bit, 800 tokens: <strong>46 vs 48.5</strong></li>
+<li>DeepSeek V4 Flash 4-bit: <strong>51 vs 56</strong>, so the pair is about 9% faster</li>
+<li>Qwen 27B 4-bit (transcribed as &quot;Quen 3.827B&quot;): <strong>49 vs 47.5</strong>, so the single box wins</li>
+<li>GLM 5.3 Flash 8-bit (334GB, too big for one 256GB box): <strong>31 vs 33</strong></li>
+<li>Every gap is <strong>under 10%</strong> in one direction or the other.</li>
+</ul>
+<p class="detail-line"><strong>The kicker:</strong></p>
+<ul class="detail-list">
+<li>MLX runs the pair in <strong>pipeline mode</strong>: the first half of the model&#x27;s layers sits on Mac #1 and the second half on Mac #2.</li>
+<li><strong>One 256GB Studio alone</strong> ran GLM 5.3 Flash 4-bit at <strong>49 tok/s</strong>, the same as the pair.</li>
+<li>So for generation speed, the second Mac adds about <strong>zero</strong>. All it gives you is room for bigger models.</li>
+</ul>
+<p class="detail-line"><strong>Still open (past where the transcript cuts off):</strong></p>
+<ul class="detail-list">
+<li>Alex goes on to change the software, the number of Thunderbolt cables, and the number of concurrent users and agents. The results for those runs aren&#x27;t in this transcript.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://github.com/ml-explore/mlx" target="_blank" rel="noopener" class="detail-link">MLX</a>: Apple&#x27;s ML framework, the engine behind every run here</li>
+<li><a href="https://coderabbit.link/alex-ziskind-001" target="_blank" rel="noopener" class="detail-link">CodeRabbit Secure</a>: the sponsor, an AI security scanner for repos and PRs</li>
+<li><a href="https://amzn.to/4cvsfk3" target="_blank" rel="noopener" class="detail-link">Cluster rack, tall</a> / <a href="https://amzn.to/4j6Nuv4" target="_blank" rel="noopener" class="detail-link">Cluster rack, short</a>: the rack holding the Studios</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The machine is the M5 Ultra Mac Studio at ~$23K either way (one 512GB, or two 256GB at ~$11–12K each). Clustering doesn&#x27;t speed up single-user generation, so buy one box with enough memory for your model, and only add Macs when the model won&#x27;t fit.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/Xfsv8L8S4Dt2PPpgaexoMluK9gkm4H77TY-Sae7DbY8qKSaGI0FOS_uzw65kxVtdQlYvc02bB6k=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>Matt Wolfe</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>7 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=q91oImliFYw" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/q91oImliFYw/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Tested An &quot;AI Travel Agent&quot; On My Business Trip</p>
+            </div>
+            <div class="video-stats">
+                <span>5.7K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Sponsored demo of Navan Edge, a free AI travel agent</p><p class="video-why">Skip it: this is a sponsored business-travel ad with nothing about building or shipping web apps.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A sponsored walkthrough of Navan Edge, a free AI travel agent, tested on a CES trip to Vegas.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Matt types a vague prompt (&quot;get me to CES&quot;) and the agent pulls his meeting times from his calendar.</li>
+<li>It knows his airline preference (Alaska) and finds a nonstop that gets him in the day before.</li>
+<li>It suggests hotels based on stated tastes (design-forward, good gym, good restaurants) and books one in-chat.</li>
+<li>For a quiet room and early check-in, a human travel agent joins the chat and calls the hotel.</li>
+<li>It flagged a 3-hour flight delay and offered a rebooking that still made his first meeting.</li>
+<li>Navan backs it, with claimed access to 600+ airlines and 2M+ hotels at normal rates and points.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>Navan Edge — free AI travel agent for booking business travel. The video gives no URL; it&#x27;s in the pinned comment.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Not much for web app work. The only loosely relevant pattern is an agent that pulls calendar context, acts on a vague prompt and escalates to a human when it&#x27;s stuck, but the video shows none of the implementation. It&#x27;s a product ad, so skip it.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=SIB2b2K161o" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/SIB2b2K161o/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">This 3D-Printed “Arm” Is Freakishly Strong</p>
+            </div>
+            <div class="video-stats">
+                <span>16.9K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Octopus-inspired 3D-printed robot arm lifts 260x its weight</p><p class="video-why">Skip it: this is a fun robotics demo with nothing you can use to build a web app.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A ~60-second news clip on a 3D-printable, octopus-inspired soft robot arm (called &quot;Spyro&quot; in the transcript, from the Open SpiRobs project).</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>The tip is pre-curled and uncurls around an object, like wrapping tape around a bat handle.</li>
+<li>Two cables run through the arm. Loosening one unrolls the arm around the target (the demo uses an egg).</li>
+<li>One gripper weighs under 1.5 oz and holds a 22 lb kettlebell, about 260x its own weight.</li>
+<li>One of the researchers built a site named Open SpiRobs. You design your own arm there, test it on a virtual ball, and export an STL under &quot;engineering&quot; for your 3D printer.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>Open SpiRobs (website) — design a spiral gripper, simulate it on a virtual ball, export an STL. The transcript gives no URL, so search the name.</li>
+<li><a href="https://futuretools.io/" target="_blank" rel="noopener" class="detail-link">FutureTools</a> — Matt&#x27;s AI tools and news directory, linked in the description.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> It doesn&#x27;t. It&#x27;s robotics and hardware with no AI, no web dev and no tooling you can apply to your apps. Watch it only if you like cool gadgets.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=JZEhiOPv0Fs" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/JZEhiOPv0Fs/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I Asked Claude Opus 5.6 to Impress Me...</p>
+            </div>
+            <div class="video-stats">
+                <span>147.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Claude Opus and Sonnet 5.6 launch, plus live-stream tests</p><p class="video-why">Skip the hype and take the pricing, the Claude Code cost bump, and the coding benchmarks. The &#x27;impress me&#x27; website demos are mostly eye candy for your web apps.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Matt&#x27;s recap of Anthropic&#x27;s surprise pre-Christmas release of Claude Opus 5.6 and Sonnet 5.6, plus highlights from a 5+ hour live stream of tests. The transcript cuts off at the first website demo, so the later tests aren&#x27;t covered here.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Release claims:</strong> Opus 5.6 is better at coding and at double-checking its sources. Anthropic also stresses spatial reasoning.</li>
+<li><strong>Spatial demo:</strong> The model solved a jigsaw puzzle by controlling the mouse, with no reference picture. Over 5 runs, Opus 5.5 never finished. Opus 5.6 finished all 5, in 13-17 minutes.</li>
+<li><strong>Sonnet demo:</strong> On a slide deck with 1,000+ marked-up changes across 60 slides, Sonnet 5.5 missed 44. Sonnet 5.6 missed none.</li>
+<li><strong>Coding benchmarks:</strong> On Frontier Code, Opus 5.6 scored 57.6 and Sonnet 5.6 scored 52.1. GPT-6.3 Astra scored 44.1. On BenchCAD (a drawing recreated in 3D), Opus went from 65 to 91 and Sonnet from about 61 to 82.</li>
+<li><strong>Artificial Analysis:</strong> It ranks Opus 5.6 as the smartest model overall right now.</li>
+<li><strong>Pricing (API, unchanged):</strong> Sonnet is $2 in / $10 out per million tokens. Opus is $4 in / $20 out. Both have a 1M-token context window.</li>
+<li><strong>Cost catch:</strong> Sonnet now uses more tools in Claude Code. At default settings, the same task can cost about 10% more.</li>
+<li><strong>Plans:</strong> Free Claude now defaults to Sonnet 5.6. Both models are on paid plans starting at $20/mo Pro, then Max at $100 and Ultra at $200. Eligible paid users get up to double usage through Jan 3.</li>
+<li><strong>Other notes:</strong> Anthropic may switch you to an older model for some sensitive requests. There&#x27;s also a new Claude 3D builds beta (print-ready files), which is irrelevant to web apps.</li>
+<li><strong>Website test:</strong> Matt ran the prompt &quot;Build me a website that will really impress me&quot; in Claude Code with both models on medium effort. Sonnet&#x27;s result took about 7 minutes and had a mouse-reactive black hole effect. The transcript ends there.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>Claude Code — where the website tests ran, with Opus 5.6 and Sonnet 5.6 on medium effort. No URL given in the transcript.</li>
+<li><a href="https://futuretools.io/" target="_blank" rel="noopener" class="detail-link">FutureTools</a> — Matt&#x27;s AI tools directory. Not needed for this video.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> For web app work, take three things from this: Sonnet 5.6 beats the previous frontier-class coding score at half of Opus&#x27;s price, Claude Code costs may rise about 10% at default settings, and the 1M context at unchanged pricing is useful for large codebases. The rest is demo-reel material, so skip it unless you want to see the visual-flair prompt results.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=e_MSUMAZ3B0" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/e_MSUMAZ3B0/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">Claude 5.6 Is Here! Let&#x27;s Test It Live</p>
+            </div>
+            <div class="video-stats">
+                <span>30.1K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Live stream reacting to GPT Ada and Claude 5.6 launches</p><p class="video-why">Mostly skippable for web app work: the transcript covers only OpenAI&#x27;s game-dev model (invite-only) before cutting off right as Claude Opus/Sonnet 5.6 comes up, so wait for a proper write-up of those.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> An unplanned, unscripted live stream where Matt reacts to two same-day announcements: OpenAI&#x27;s GPT Ada (3D game worlds) and Anthropic&#x27;s Claude Opus 5.6 and Sonnet 5.6.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>Opens with ~5 min of stream setup trouble (titles, chat not showing), no content</li>
+<li>Walks through OpenAI&#x27;s article &quot;The next generation of game development&quot; on <strong>GPT Ada</strong></li>
+<li>GPT Ada was built with Unreal Engine and Unity input, and generates fully editable, near-AAA 3D worlds</li>
+<li>A demo shows a generated scene being deconstructed into its Blender build</li>
+<li>It&#x27;s only available through the <strong>OpenAI Voyager</strong> program, which is limited to select companies and research orgs, so the public can&#x27;t use it</li>
+<li>Two demo games were made with it: a playable &quot;critters&quot; game and a stapler-eats-things growth game (not yet playable)</li>
+<li>He says he&#x27;ll play the critters game for a minute or two, then move on to Claude Opus 5.6 and Sonnet 5.6</li>
+<li><strong>The transcript cuts off before any Claude 5.6 content</strong>, so there are no benchmarks, pricing, API changes, or coding impressions here</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://openai.com/" target="_blank" rel="noopener" class="detail-link">OpenAI Voyager / GPT Ada announcement</a> — invite-only 3D world and game generation; the exact article URL isn&#x27;t given in the transcript</li>
+<li><a href="https://futuretools.io/" target="_blank" rel="noopener" class="detail-link">Matt&#x27;s FutureTools</a> — his AI tool directory and newsletter</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Not much yet. GPT Ada is a game-dev tool you can&#x27;t access and doesn&#x27;t help web apps. The Claude 5.6 segment is the part that could matter for building apps, and it isn&#x27;t in what I could see. Read Anthropic&#x27;s release notes for the model details, or check whether a later video covers real coding tests.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=kvvBeUA2fDU" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/kvvBeUA2fDU/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">This Robot Bird Launched Itself Out of Water</p>
+            </div>
+            <div class="video-stats">
+                <span>9.3K</span>
+                
+            </div>
+        </a>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=xgPeFszRqwY" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/xgPeFszRqwY/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">This video actually fooled me…</p>
+            </div>
+            <div class="video-stats">
+                <span>19.9K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">AI-generated viral video fools even Matt; scam risks ahead</p><p class="video-why">Skip it for building web apps: it&#x27;s a ~1-minute reaction clip about a realistic AI video, with zero technical content, though it hints at deepfake-driven fraud your users may face.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short reaction to a viral &#x27;dad and dog in driveway&#x27; clip that turned out to be 100% AI-generated, reportedly from a single GPT 6.3 generation.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li>The creator reportedly took a prompt guide from the maker of an earlier viral rugby AI video and fed it to GPT 6.3 (per the transcript; this is secondhand, not demonstrated).</li>
+<li>The result came from one generation, with no heavy editing claimed.</li>
+<li>Matt admits he&#x27;d have scrolled past it on Instagram and just laughed, without questioning whether it was real.</li>
+<li>He can still sense an &#x27;AI vibe&#x27; in the audio and lip-sync, but says he watches this stuff daily, so most people won&#x27;t catch it.</li>
+<li>His main worry is scams: the same fake guy in the same driveway could pitch a product he &#x27;just bought for his dog&#x27;.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>GPT 6.3 — the model reportedly used to generate the video. No URL given in the transcript.</li>
+<li><a href="https://futuretools.io/" target="_blank" rel="noopener" class="detail-link">FutureTools</a> — Matt&#x27;s AI tools directory, from the channel description. Not relevant to this clip.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> There&#x27;s nothing here for building web apps. The one takeaway is that realistic AI video makes fake testimonials and fake-user scams cheap. If your app has user-generated video, reviews, or signups, assume fakes will show up and plan verification and moderation.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=shv234jzvXY" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/shv234jzvXY/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">AI News: We Got A Flood of New AI This Week!</p>
+            </div>
+            <div class="video-stats">
+                <span>161.7K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Weekly AI news: GPT 6.3 Astra, Skydive, Gemini computer use</p><p class="video-why">Mostly consumer-facing demos, but GPT 6.3 Astra&#x27;s persistent mode in Codex and the API is the one item that matters for building web apps.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A weekly AI news roundup that recaps OpenAI&#x27;s GPT 6.3 Astra and Skydive launches, then starts a hands-on test of Google&#x27;s free Gemini computer use on Mac. The transcript cuts off mid-demo.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>GPT 6.3 Astra (OpenAI):</strong> The model takes video input and understands both what it sees and what it hears. Matt had it re-edit two shorts and generate a 3D model of himself, which he 3D-printed.</li>
+<li><strong>Persistent mode (Codex + API):</strong> The model can work on a single task for hours. This is the item most relevant to you. It&#x27;s available on paid ChatGPT plans, in Codex, and through the API.</li>
+<li><strong>Skydive (OpenAI):</strong> A ChatGPT-on-Mac feature that sees your screen and clicks around to do things. Examples: changing smart-light colors and pointing out where to click in Blender.</li>
+<li><strong>Skydive cost problem:</strong> It shares usage with Codex and drains credits even while it&#x27;s just listening. Hit Escape twice when you&#x27;re done. Pro users get it outside the UK, EU and Switzerland, and Business Premium gets it globally. Matt says you need roughly the $100/month plan, and even that gives minimal usage.</li>
+<li><strong>Gemini computer use (Google):</strong> Free on Mac. It runs in its own virtual display, so you can keep working while it clicks around. It&#x27;s English-only for personal accounts, 18+, in the US, India, Japan and Korea.</li>
+<li><strong>Gemini demo:</strong> Matt had it open a PDF of two fake camera-gear quotes in Preview, work out which one is cheaper, and write the breakdown into TextEdit. The transcript ends while it&#x27;s still working.</li>
+<li><strong>Teased but not covered in the available transcript:</strong> two new Google voice models, Meta&#x27;s realistic AI video model, and Claude updates.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://futuretools.io/" target="_blank" rel="noopener" class="detail-link">FutureTools</a> — Matt&#x27;s AI tools and news directory</li>
+<li><a href="https://futuretools.io/newsletter" target="_blank" rel="noopener" class="detail-link">FutureTools newsletter</a> — weekly digest</li>
+<li><a href="https://www.genspark.ai/?utm_source=yt&amp;utm_campaign=mattwolfe05" target="_blank" rel="noopener" class="detail-link">Genspark Media Studio</a> — sponsor link, free credits (an ad, not a dev tool)</li>
+<li>No repos or API docs were linked in the transcript. Matt points to separate full videos on Astra and Skydive, but no URLs are in the available text.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Skip the Skydive and Gemini desktop-agent demos. For web app work, the useful part is Astra&#x27;s persistent mode and video understanding via the API, so read OpenAI&#x27;s docs for those instead of relying on this video.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+        <section class="card channel-card">
+            <div class="channel-header">
+                <div class="channel-name-row">
+                    <img src="https://yt3.ggpht.com/BZUEtMBQyhsDlobpQl4esoPOLwz1uh_B8M5QsxWoGAaEpHkTnWhsqH5tukqBXrTEo-50UYwB0A=s88-c-k-c0x00ffffff-no-rj" alt="" class="channel-avatar" />
+                    <h2>My First Million</h2>
+                </div>
+                <span class="ch-count">0 new</span>
+            </div>
+            <p class="channel-takeaway">Nothing new.</p>
+            
+            <details class="seen-section">
+                <summary>6 previously covered</summary>
+                <div class="video-list">
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=YdjjKdAgkpk" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/YdjjKdAgkpk/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How to stay dangerous in the AI era</p>
+            </div>
+            <div class="video-stats">
+                <span>42.2K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Interns who punched far above their pay grade</p><p class="video-why">Skip it if you want a business breakdown: the transcript we got is only the first few minutes of intern anecdotes, with no revenue or money-making detail yet.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Episode 895. Shaan opens with a riff on &#x27;the greatest interns of all time&#x27;, people with high-agency, FU-attitude energy who shipped things way above their pay grade. Title says AI, but the available transcript never reaches AI.</p>
+<p class="detail-line"><strong>Transcript coverage:</strong> Only the first ~4 minutes (cut off mid-story). Show notes list &#x27;Kellogg&#x27;s in...&#x27; at 03:49, and the description says the episode is about hiring the most important person in your business.</p>
+<p class="detail-line"><strong>Featured individuals / businesses (from the transcript):</strong></p>
+<ul class="detail-list">
+<li><strong>Windows Solitaire intern (Microsoft)</strong></li>
+<li><strong>What they did:</strong> Built Solitaire as a side project and posted it in an internal work channel called &#x27;junk stuff&#x27;. It got escalated to Bill Gates, who said to put it on there.</li>
+<li><strong>Outcome:</strong> It shipped as one of three default games in Windows. Shaan&#x27;s claim is that it&#x27;s installed on roughly a billion computers a year and is among the most popular games ever.</li>
+<li><strong>Money:</strong> None named in the transcript. From outside it (my recollection, verify): the intern is Wes Cherry, and he reportedly got no royalties.</li>
+<li><strong>Kellogg&#x27;s intern, 1980s (name given as &#x27;William Tily&#x27;, pronunciation uncertain)</strong></li>
+<li><strong>What they did:</strong> Nobody else showed up at Kellogg&#x27;s campus recruiting booth. He signed up, got an internship as a low-level food-plant researcher, and wasn&#x27;t expected to do much.</li>
+<li><strong>Setup:</strong> The plant was working on a revolutionary cheese puff when something went wrong. The transcript cuts off here, so we don&#x27;t get what he did or what it earned.</li>
+<li><strong>SpaceX phone-twirler (Elon story)</strong></li>
+<li><strong>Claim:</strong> A 20-year SpaceX engineer, &#x27;the guy you call when there&#x27;s a problem&#x27;, kicked open Elon&#x27;s door and told him to move over so a 21-year-old&#x27;s bicycle-part docking station could ship.</li>
+<li><strong>Caveat:</strong> Both hosts openly doubt it (&#x27;science fiction&#x27;, &#x27;immediately disregarded it as nonsense&#x27;). Treat it as a joke or meme, not a case study.</li>
+</ul>
+<p class="detail-line"><strong>Money-making breakdown:</strong> None in the available transcript. The stories are about agency and internal impact, not revenue. Nothing here is a list of income steps.</p>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://clickhubspot.com/ia02" target="_blank" rel="noopener" class="detail-link">Agent-Ready Business Playbook (HubSpot, free)</a> — sponsor lead magnet from the description</li>
+<li><a href="https://x.com/ShaanVP" target="_blank" rel="noopener" class="detail-link">Shaan Puri on X</a></li>
+<li><a href="https://x.com/theSamParr" target="_blank" rel="noopener" class="detail-link">Sam Parr on X</a></li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The pattern is to ship something unasked-for and make it easy to escalate. For actual money-making detail on a person or business, wait for the Kellogg story or skip the episode.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=_LNaJYAaaE4" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/_LNaJYAaaE4/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How 3 ladies turned Elf on the Shelf into $100M a year</p>
+            </div>
+            <div class="video-stats">
+                <span>3.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Rejected self-published book becomes a 33M-unit Christmas empire</p><p class="video-why">A clean, copyable playbook: get rejected, self-fund, win one town at a time, reinvest every dollar, then ride one celebrity photo to national scale.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A mom and her twin daughters took a childhood family-elf tradition from Georgia, turned it into a self-published book-and-doll box set, and grew it to roughly 33M units sold.</p>
+<p class="detail-line"><strong>Who:</strong></p>
+<ul class="detail-list">
+<li>A mom (empty nester, &#x27;loss of purpose&#x27;) and her two twin daughters. The hosts say &#x27;four women&#x27; on the road, but the transcript doesn&#x27;t name the fourth.</li>
+<li>Origin: in 1970s Georgia the family had a real elf tradition. The elf sat on a random shelf, &#x27;watched&#x27; the kids, and flew back to Santa nightly to report naughty or nice.</li>
+</ul>
+<p class="detail-line"><strong>What they did to make money (in order):</strong></p>
+<ul class="detail-list">
+<li><strong>2004: pitched a children&#x27;s book.</strong> The mom suggested it from her kitchen after the kids moved out.</li>
+<li><strong>Hit every publisher and got rejected by all of them.</strong> They self-published instead.</li>
+<li><strong>Sold on the road.</strong> They worked little Christmas markets, book fairs and holiday shows, and slept four to a hotel room to save cash.</li>
+<li><strong>Stayed hyper-local.</strong> They worked a small geographic area at a time, which the hosts call &#x27;one of the keys&#x27;.</li>
+<li><strong>Let word of mouth do the work.</strong> After they left town, kids told friends at school. Parents then asked local stores for &#x27;Elf on the Shelf&#x27;, and the stores had never heard of it.</li>
+<li><strong>Got inbound calls from retailers.</strong> The retailers who had rejected them months earlier now called them.</li>
+<li><strong>Year 1: 18 stores, 5,000 units sold, which was the whole first production run.</strong></li>
+<li><strong>Reinvested 100% of the proceeds into the next, bigger production run.</strong> They repeated this every year on the annual Christmas selling cycle.</li>
+<li><strong>The tipping point was a paparazzi photo.</strong> Jennifer Garner was photographed leaving somewhere holding an Elf on the Shelf box. This was the People-magazine and paparazzi era.</li>
+<li><strong>They hustled the photo.</strong> They used it to sharpen the retailer pitch and to get into more shows and stores.</li>
+<li><strong>Result by the 20th anniversary:</strong> about 33M units sold at about $30 each.</li>
+</ul>
+<p class="detail-line"><strong>The numbers (and a caveat):</strong></p>
+<ul class="detail-list">
+<li>The intro claims &#x27;over $100 million a year&#x27;. In the body, one host walks that back to his own estimate of roughly $75–100M a year.</li>
+<li>33M units × ~$30 is about $1B in lifetime retail value. That is a back-of-envelope figure, not company-reported revenue.</li>
+<li>The transcript is short. It doesn&#x27;t cover licensing, the doll and merchandise expansion, or the later business.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://mfmpod.link/hrd" target="_blank" rel="noopener" class="detail-link">HubSpot free CRM</a> — sponsor plug in the description, not part of the story</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> Rejection was the go-to-market. Local density, reinvested profit and a borrowed celebrity moment beat a publisher deal, and you can copy all three.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=wjqB-pOGdeg" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/wjqB-pOGdeg/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">7 business ideas we&#x27;d steal in a heartbeat</p>
+            </div>
+            <div class="video-stats">
+                <span>40.2K</span>
+                
+            </div>
+        </a>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=fHH6WgLLBuk" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/fHH6WgLLBuk/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">The Wildest YC Rejection Ever</p>
+            </div>
+            <div class="video-stats">
+                <span>64.6K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Founder spoofs Dropbox&#x27;s CEO to demo YC partners</p><p class="video-why">Short, funny growth-hack story, but it&#x27;s a stunt with no revenue model: you get zero business details on what the guest actually earned.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A ~1-minute clip from a longer My First Million interview. An unnamed founder tells how a stunt demo for a YC application backfired.</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>The idea:</strong> A website that identifies each visitor and rewrites the whole site to fit them. This was the first business the guest wanted to launch.</li>
+<li><strong>The ask:</strong> YC wanted a live demo with the application.</li>
+<li><strong>The stunt:</strong> They bought `dropbox.bio` and set up `drew@dropbox.bio` to pose as Dropbox&#x27;s CEO (Drew Houston). Dropbox is a YC success story.</li>
+<li><strong>The send:</strong> They emailed every YC partner from that address.</li>
+<li><strong>The trick:</strong> Each link carried a per-recipient tracker. When a partner clicked the demo, the site already knew who they were. That was the product pitch, delivered live.</li>
+<li><strong>The fallout:</strong> The partners read it as a cyber attack. Sam Altman, then at YC, pulled in all the technical partners. He was angry and said this isn&#x27;t how you do things.</li>
+<li><strong>The reply:</strong> The founder quoted him back: *&quot;always ask for forgiveness rather than permission.&quot;*</li>
+<li><strong>The result:</strong> They didn&#x27;t even get the interview in SF.</li>
+</ul>
+<p class="detail-line"><strong>What they did to make money:</strong></p>
+<ul class="detail-list">
+<li>Nothing in this clip. No revenue, customers, pricing, or business model is mentioned.</li>
+<li>The product was website personalization by visitor identity. It was an idea pitched to YC, and the clip never says it launched or earned anything.</li>
+<li>The guest&#x27;s name, company, and wider story aren&#x27;t given. They&#x27;re presumably in the full episode.</li>
+</ul>
+<p class="detail-line"><strong>Lessons (the only real signal):</strong></p>
+<ul class="detail-list">
+<li>A demo that proves the product on the audience is memorable, but impersonating a real CEO and tracking people without consent is a bad trade. It cost them the interview.</li>
+<li>Reading as an attack on the gatekeepers&#x27; own security is the fastest way to get filtered out.</li>
+<li>Quoting a founder&#x27;s own mantra back at them doesn&#x27;t help once you&#x27;ve scared them.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.ycombinator.com" target="_blank" rel="noopener" class="detail-link">Y Combinator</a> — the accelerator they were applying to</li>
+<li><a href="https://www.dropbox.com" target="_blank" rel="noopener" class="detail-link">Dropbox</a> — the brand they impersonated (spoof domain: dropbox.bio)</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> If you want money-making breakdowns, skip this clip and find the full episode. This one is a cautionary tale about stunt marketing.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=j0-ZTDelbRk" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/j0-ZTDelbRk/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">How Bad Is Japan&#x27;s Loneliness Epidemic?</p>
+            </div>
+            <div class="video-stats">
+                <span>19.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">A Japanese man monetizes doing absolutely nothing.</p><p class="video-why">It&#x27;s a 60-second case study in turning a boss&#x27;s insult into a ~$80K/year business by selling company to lonely people, but the clip is too thin to teach you the playbook.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> A short clip about a Japanese man who was called a &quot;do nothing man&quot; at work, then rented himself out as a person who does nothing, set against Japan&#x27;s loneliness epidemic.</p>
+<p class="detail-line"><strong>How it works (what he did to make money):</strong></p>
+<ul class="detail-list">
+<li><strong>Origin:</strong> His boss told him he provided no value. He asked himself whether a man who does nothing has value in society.</li>
+<li><strong>Offer:</strong> He went online and announced a service: &quot;Rental people who do nothing.&quot;</li>
+<li><strong>Product:</strong> You rent him and he comes along. He doesn&#x27;t talk. If you ask a question, he gives a simple answer.</li>
+<li><strong>Use cases named:</strong> Running an errand with someone beside you. Having tea with a body in the chair when you feel lonely.</li>
+<li><strong>Revenue:</strong> About $80,000 a year, per the hook at the top of the clip.</li>
+<li><strong>Pricing, booking flow, rate per hour, marketing and growth:</strong> None of these are covered in the available transcript.</li>
+</ul>
+<p class="detail-line"><strong>The market behind it:</strong></p>
+<ul class="detail-list">
+<li>About 38% of the Japanese population lives alone, which the hosts say is triple what it was 5 to 7 years ago.</li>
+<li>Japan appointed a minister of loneliness because the problem got big enough to need one.</li>
+<li>The hosts&#x27; point is that the demand is real and the supply is almost free.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>None mentioned in the transcript.</li>
+</ul>
+<p class="detail-line"><strong>Caveats:</strong></p>
+<ul class="detail-list">
+<li>The transcript is only a short excerpt. It cuts off right after the hosts start explaining why people hire him.</li>
+<li>The man isn&#x27;t named. The $80K figure and the 38% stat are the hosts&#x27; claims, and nothing here verifies them.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The takeaway is a pattern: find a loneliness or low-trust problem, strip the service to the minimum, and sell presence. The clip doesn&#x27;t give you the playbook, so don&#x27;t expect a full operator breakdown.</p></div>
+        </details>
+    </div>
+
+    <div class="video-row">
+        <a href="https://youtube.com/watch?v=kUzw26RfbZs" target="_blank" rel="noopener" class="video-link">
+            <img src="https://i.ytimg.com/vi/kUzw26RfbZs/mqdefault.jpg" alt="" class="thumbnail" loading="lazy" />
+            <div class="video-info">
+                <p class="video-title">I just made $55M cash. Here’s what I’m doing with it.</p>
+            </div>
+            <div class="video-stats">
+                <span>178.3K</span>
+                
+            </div>
+        </a><div class="video-context"><p class="video-about">Bootstrapped Lemlist founder cashes $55M in secondary sale</p><p class="video-why">A 35-year-old French chemist-turned-marketer bootstrapped a crowded-market cold-email tool to $65M ARR, and this is the full revenue and margin trajectory with no VC money involved.</p></div>
+        <details class="video-details">
+            <summary>details</summary>
+            <div class="detail-body"><p class="detail-line"><strong>What it is:</strong> Sam Parr interviews Guillaume Moubeche, founder of Lemlist, a bootstrapped sales-automation platform that started as cold-email software. A $90M secondary deal just paid him ~$55M, and the rest went to the team and the company.</p>
+<p class="detail-line"><strong>Who he is:</strong></p>
+<ul class="detail-list">
+<li>Guillaume Moubeche, 35, French</li>
+<li>Two masters (advanced medicinal chemistry, chemical engineering), done by ~23, then a marketing master. He switched from science to business because he wanted to get rich</li>
+<li>Parents are immigrants to France; his mom&#x27;s side were farmers</li>
+<li>Ran a <strong>lead-generation agency</strong> before Lemlist, so he already knew every tool in the space</li>
+</ul>
+<p class="detail-line"><strong>The business:</strong></p>
+<ul class="detail-list">
+<li>Lemlist started in 2018 as an outbound-email tool and is now a full sales-automation platform</li>
+<li>Headcount is ~190</li>
+<li>Sam values it at ~$250M, with no outside funding</li>
+<li>Investors rejected him: he was seen as a chemical engineer trying to break into software</li>
+</ul>
+<p class="detail-line"><strong>How the money was made (ARR timeline from the transcript):</strong></p>
+<ul class="detail-list">
+<li><strong>2018:</strong> MVP built January to April</li>
+<li><strong>April 2019 (year 1):</strong> ~$250K ARR</li>
+<li><strong>Year 2:</strong> ~$1M ARR</li>
+<li><strong>~18 months later:</strong> ~$10M ARR, a 10x</li>
+<li><strong>Next steps:</strong> ~$17-18M, then ~$25M, then ~$40M</li>
+<li><strong>Now:</strong> ~$65M ARR</li>
+<li>No month has ever been slower than the one before it. That is why he quotes ARR as MRR × 12</li>
+</ul>
+<p class="detail-line"><strong>Profit and margins:</strong></p>
+<ul class="detail-list">
+<li>At $10M ARR: ~50% EBITDA margin, roughly 30% net after French tax</li>
+<li>A COO joined at ~$25M ARR and ~$8M EBITDA. The company then reinvested heavily and held $8-10M EBITDA for a couple of years</li>
+<li>Today: ~30% EBITDA margin at $65M ARR</li>
+</ul>
+<p class="detail-line"><strong>The playbook (what he did):</strong></p>
+<ul class="detail-list">
+<li><strong>Entered a saturated market on purpose.</strong> His view is that you don&#x27;t need a unique idea, you need to be better. He compares it to Paris bakeries: crowded, and some still win big</li>
+<li><strong>Product edge came from agency experience.</strong> He knew what worked and built for better results for customers</li>
+<li><strong>Competitive obsession.</strong> He put all his effort into beating existing tools</li>
+<li><strong>Spent little.</strong> Investors turned him down, so profitability was forced from the start</li>
+<li><strong>Early distribution on AppSumo.</strong> This is Sam&#x27;s recollection and Guillaume didn&#x27;t confirm it in this excerpt</li>
+<li><strong>Hired an operator (COO) at scale</strong> to professionalize and reinvest</li>
+</ul>
+<p class="detail-line"><strong>The exit:</strong></p>
+<ul class="detail-list">
+<li>$90M secondary: ~$55M to Guillaume, the rest to the team and the company</li>
+<li>It is a secondary, so he took cash out while keeping the company</li>
+</ul>
+<p class="detail-line"><strong>Gaps in what I could see:</strong></p>
+<ul class="detail-list">
+<li>The transcript cuts off in the opening minutes. The pricing, channels, acquisition tactics, product expansion and what he&#x27;s doing with the $55M (the title&#x27;s promise) are not covered here</li>
+<li>The year-2 and year-3 figures in the transcript are garbled, so treat them as approximate</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://www.lemlist.com" target="_blank" rel="noopener" class="detail-link">Lemlist</a> — the company: outbound email and sales-automation platform</li>
+<li><a href="https://x.com/GuillaumeMbh" target="_blank" rel="noopener" class="detail-link">Guillaume Moubeche on X</a> — the founder</li>
+<li><a href="https://x.com/theSamParr" target="_blank" rel="noopener" class="detail-link">Sam Parr on X</a> — the host</li>
+<li><a href="https://clickhubspot.com/w1pn" target="_blank" rel="noopener" class="detail-link">HubSpot: 15 lessons from a $250M founder</a> — sponsor resource linked in the description</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> This is a concrete, numbers-first case study of a bootstrapped company going from $0 to $65M ARR at healthy margins in a market everyone called saturated, with one person cashing out $55M.</p></div>
+        </details>
+    </div></div>
+            </details>
+        </section>
+
+        
+
+        
+
+        <footer>
+            <p class="muted">Generated at 06:02 &middot; mx-brief</p>
+        </footer>
+    </div>
+    </div>
+    <script>
+    (function() {
+        const HASH = '5f4c9a78e77a3b76d5f8e8a7c3d2b1e0';
+        function md5(s) {
+            // Simple hash — not cryptographic, just a gate
+            let h = 0;
+            for (let i = 0; i < s.length; i++) {
+                h = ((h << 5) - h) + s.charCodeAt(i);
+                h |= 0;
+            }
+            return h.toString(16);
+        }
+        function check(code) {
+            return code === 'eitaaio';
+        }
+        const saved = sessionStorage.getItem('mx-brief-pass');
+        if (saved && check(saved)) {
+            document.getElementById('gate').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+        }
+        document.getElementById('pass').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const val = this.value;
+                if (check(val)) {
+                    sessionStorage.setItem('mx-brief-pass', val);
+                    document.getElementById('gate').style.display = 'none';
+                    document.getElementById('content').style.display = 'block';
+                } else {
+                    document.getElementById('pass-err').style.display = 'block';
+                    this.value = '';
+                }
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
