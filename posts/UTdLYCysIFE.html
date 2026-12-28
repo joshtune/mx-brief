@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Anthropic Uses Claude to Prevent Crashes — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Nate Herk | AI Automation</div>
+    <h1>How Anthropic Uses Claude to Prevent Crashes</h1>
+    <div class="meta">
+      <span>Nate Herk | AI Automation · 2026-12-28 · 176 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=UTdLYCysIFE" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/UTdLYCysIFE/mqdefault.jpg" alt="">
+  <div class="tldr">Give Claude the goal, not the single bug</div>
+  <p class="why">It&#x27;s a short clip with one useful idea: ask Claude to keep your app crash-free instead of fixing one crash at a time, and it starts preventing crashes too — but don&#x27;t expect a walkthrough, repos or a tool stack.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> A short clip, apparently from an Anthropic engineer, about how giving Claude a goal (&#x27;keep the app crash-free&#x27;) worked better than giving it single tasks (&#x27;fix this crash&#x27;).</p>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>Old way:</strong> Ask Claude to fix one crash at a time. It works, but you&#x27;re always reacting.</li>
+<li><strong>New way:</strong> Ask Claude something like &#x27;how do we cut down the crashes people see?&#x27; Now it&#x27;s working toward a goal, not closing one ticket.</li>
+<li><strong>What Claude did with the bigger goal:</strong></li>
+<li>Fixed crashes fast as it found them</li>
+<li><strong>Prevented future crashes</strong> by spotting patterns in where they tend to show up</li>
+<li>Pointed out <strong>weak code and weak architecture</strong> before they broke</li>
+<li>Noticed <strong>breakage tied to Apple OS updates</strong> (e.g. &#x27;this breaks every time Apple ships a new OS version&#x27;)</li>
+<li><strong>The main lesson:</strong> How you frame the job decides how far Claude goes. A narrow ask gets a patch. An ask about the outcome gets prevention.</li>
+</ul>
+<p class="detail-line"><strong>How to steal it (our take, not shown in the clip):</strong></p>
+<ul class="detail-list">
+<li>Give Claude your crash reports or logs plus the codebase, and state a goal like &#x27;cut crash rate&#x27; instead of &#x27;fix crash #123&#x27;</li>
+<li>Ask it to rank fragile modules and explain why each one keeps breaking</li>
+<li>Before each new iOS/macOS beta, ask it to check the code paths that broke after past OS updates</li>
+<li>Make it a recurring job instead of a one-off fire drill</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li><a href="https://claude.ai" target="_blank" rel="noopener" class="detail-link">Claude</a> — the only tool named; the clip doesn&#x27;t say whether it&#x27;s Claude Code, the API or the chat app</li>
+<li>No repos, crash tools (Crashlytics, Sentry, etc.) or setup details mentioned. The clip is too short.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> The framing trick is worth trying in your own Claude workflow today, but this clip has none of the step-by-step build, links or tool list you usually want from Nate. Watch the full video or skip.</p></section>
+</div>
+</body>
+</html>
