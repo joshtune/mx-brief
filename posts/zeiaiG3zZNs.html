@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Thought 512GB of RAM Was Enough — Summary</title>
+<style>
+:root {
+    --background: oklch(0.12 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0.17 0.005 260);
+    --muted-foreground: oklch(0.6 0 0);
+    --border: oklch(1 0 0 / 8%);
+    --accent-blue: oklch(0.7 0.15 250);
+    --accent-amber: oklch(0.75 0.15 75);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.back-link { display: inline-block; color: var(--muted-foreground); text-decoration: none; font-size: 0.8rem; margin-bottom: 1rem; }
+.back-link:hover { color: var(--foreground); }
+.header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.25rem 0 0.5rem; line-height: 1.25; }
+.meta { color: var(--muted-foreground); font-size: 0.85rem; }
+.meta a { color: var(--accent-blue); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.thumb { width: 100%; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.tldr { font-size: 1.05rem; color: var(--foreground); background: linear-gradient(135deg, oklch(0.18 0.01 260), var(--card)); border-left: 3px solid var(--accent-amber); padding: 1rem 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.why { font-size: 0.9rem; color: var(--accent-blue); font-style: italic; margin-bottom: 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.detail-line { margin: 0.4rem 0; }
+.detail-list { list-style: none; padding-left: 0; margin: 0.4rem 0; }
+.detail-list li { position: relative; padding-left: 1.25rem; margin: 0.35rem 0; }
+.detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted-foreground); }
+.detail-link { color: var(--accent-blue); text-decoration: none; }
+.detail-link:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="/mx-brief/browse.html">&larr; Browse</a>
+  <header class="header">
+    <div class="eyebrow">Summary &middot; Alex Ziskind</div>
+    <h1>I Thought 512GB of RAM Was Enough</h1>
+    <div class="meta">
+      <span>Alex Ziskind · 2026-12-29 · 151,534 views</span>
+      &nbsp;&middot;&nbsp;
+      <a href="https://youtube.com/watch?v=zeiaiG3zZNs" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    </div>
+  </header>
+  <img class="thumb" src="https://i.ytimg.com/vi/zeiaiG3zZNs/mqdefault.jpg" alt="">
+  <div class="tldr">Stacking Mac Studios to run giant local AI models</div>
+  <p class="why">Skip it unless you&#x27;re curious: the rig is M5 Ultra Mac Studios with 512GB each, linked by Thunderbolt 5, at &quot;tens of thousands of dollars&quot;, which is nowhere near Mac mini money, and the transcript gives no exact prices.</p>
+  <section class="card"><p class="detail-line"><strong>What it is:</strong> Alex tries to run a 756GB model (GLM 5.3) on 512GB Mac Studios, then chains several together to make it fit.</p>
+<p class="detail-line"><strong>The machines (the part you care about):</strong></p>
+<ul class="detail-list">
+<li><strong>Main box:</strong> M5 Ultra Mac Studio, 512GB unified memory.</li>
+<li><strong>Scaling up:</strong> he adds a second Mac Studio, then more, joined by a single Thunderbolt 5 cable using RDMA.</li>
+<li><strong>Rack:</strong> the machines sit in a rack. The description links it, but the link is cut off in the data I have.</li>
+<li><strong>Cost:</strong> no per-unit price is stated. The only cue is his line about &quot;tens of thousands of dollars worth of computers&quot;.</li>
+<li><strong>Vs. Mac mini:</strong> he never compares to a Mac mini, and I won&#x27;t invent numbers. Assume a 512GB Studio costs many times what a mini does, and a cluster costs more again.</li>
+</ul>
+<p class="detail-line"><strong>How it works:</strong></p>
+<ul class="detail-list">
+<li><strong>One Mac, 512GB:</strong> GLM 5.3 (756GB, 78 layers) loaded to layer 46, then the software stopped at about 80% of RAM. Roughly 400GB is usable, not 512.</li>
+<li><strong>Muse Spark:</strong> about 21GB over the 512GB ceiling, so it hung for a minute and died with no error message.</li>
+<li><strong>GLM 5.3 Flash:</strong> a quarter of the size and more heavily quantized. It fits on one Mac and hits about 110 tokens/sec.</li>
+<li><strong>Flash&#x27;s weak spot:</strong> it thought for about 4 minutes and 20k tokens on a &quot;build a monitoring dashboard&quot; prompt, then produced zero lines of code.</li>
+<li><strong>Two Macs:</strong> the previous video used pipeline parallelism, where each Mac runs half the layers in sequence. This time he uses tensor parallelism, splitting every layer across both Macs so both work on every token.</li>
+<li><strong>Why the link matters:</strong> tensor parallelism only pays off if Thunderbolt 5 with RDMA is fast enough to keep the two Macs in sync.</li>
+<li><strong>Runner:</strong> TensorFold, which he calls the fastest way he&#x27;s found to run GLM on a Mac.</li>
+<li><strong>Transcript cut-off:</strong> it ends before the results of the multi-Mac runs, so I have no final tokens/sec for the cluster.</li>
+</ul>
+<p class="detail-line"><strong>Tools &amp; links:</strong></p>
+<ul class="detail-list">
+<li>TensorFold: the inference runner he uses for GLM on Mac. No URL appears in the transcript.</li>
+<li>GLM 5.3 and GLM 5.3 Flash: the big and small model variants.</li>
+<li>Muse Spark: the model that was slightly too big for 512GB.</li>
+<li>Incogni: sponsor read about data broker removal. Ignore it.</li>
+</ul>
+<p class="detail-line"><strong>Why it matters for you:</strong> A Mac mini can&#x27;t run the models in this video; this is a different price class. The useful takeaways are that usable memory is about 80% of installed RAM, and that a small quantized model fits on one machine but may not be good enough.</p></section>
+</div>
+</body>
+</html>
